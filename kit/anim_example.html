@@ -1,0 +1,139 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:AG;src:url('file:///home/claude/lg/fonts/AnekGujarati.ttf');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:AG;color:#fff;background:#06101f;position:relative}
+.bg{position:absolute;inset:-60px;background:
+ radial-gradient(circle at 50% 28%,rgba(20,140,150,.45),transparent 55%),
+ radial-gradient(circle at 85% 85%,rgba(237,210,57,.18),transparent 45%),
+ linear-gradient(180deg,#071a2b,#040b16);animation:drift 30s linear both}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.045) 2px,transparent 2px);background-size:90px 90px;animation:gridmove 30s linear both}
+@keyframes drift{from{transform:scale(1.05) translateY(0)}to{transform:scale(1.18) translateY(-40px)}}
+@keyframes gridmove{from{background-position:0 0}to{background-position:0 270px}}
+.prog{position:absolute;top:0;left:0;height:12px;background:#edd239;animation:prog 30.5s linear both;box-shadow:0 0 20px #edd239}
+@keyframes prog{from{width:0}to{width:100%}}
+.logo{position:absolute;top:150px;right:60px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:30px;letter-spacing:1px;opacity:.95}
+.logo img{width:78px;height:78px;border-radius:50%;background:#fff;padding:3px}
+.sc{position:absolute;inset:0;opacity:0}
+/* scene windows */
+@keyframes win{0%{opacity:0;transform:scale(1.04)}4%{opacity:1;transform:none}96%{opacity:1;transform:none}100%{opacity:0;transform:scale(.97)}}
+.pop{opacity:0;animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(30px)}to{opacity:1;transform:none}}
+.up{opacity:0;animation:up .6s ease-out both}
+@keyframes up{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.lft{opacity:0;animation:lft .55s ease-out both}
+@keyframes lft{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;background:#edd239;color:#07202b;font-weight:800;font-size:40px;padding:10px 34px;border-radius:50px}
+.center{position:absolute;left:60px;right:60px;text-align:center}
+h1{font-size:150px;font-weight:900;line-height:1.05}
+h2{font-size:84px;font-weight:900;line-height:1.15}
+.y{color:#edd239}.o{color:#ff8a3d}.g{color:#4be08a}.r{color:#ff5a5a}
+.stat{display:inline-block;margin:0 18px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.18);border-radius:34px;padding:26px 44px;min-width:380px}
+.stat b{display:block;font-size:130px;font-weight:900;line-height:1}
+.stat span{font-size:44px;font-weight:700;opacity:.9}
+.vs{display:flex;justify-content:center;align-items:center;gap:30px}
+.card{background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.18);border-radius:34px;padding:34px 30px;width:400px;text-align:center}
+.card .k{font-size:40px;font-weight:700;opacity:.85}
+.card b{display:block;font-size:110px;font-weight:900;line-height:1.05}
+.card i{font-style:normal;display:block;font-size:44px;font-weight:700;margin-top:6px}
+.card.new{border-color:#edd239;background:rgba(237,210,57,.12);box-shadow:0 0 60px rgba(237,210,57,.25)}
+.card.old{opacity:.0}
+.arrow{font-size:110px;font-weight:900;color:#edd239}
+.bars{position:absolute;left:70px;right:70px;top:640px}
+.bar{display:flex;align-items:center;gap:20px;margin-bottom:34px}
+.bar .lb{width:330px;font-size:44px;font-weight:800;text-align:right;line-height:1.1}
+.bar .tr{flex:1;height:96px;background:rgba(255,255,255,.08);border-radius:24px;position:relative;overflow:hidden}
+.bar .fl{position:absolute;left:0;top:0;bottom:0;border-radius:24px;background:linear-gradient(90deg,#16a3a8,#2fd0c6);width:0}
+.bar .fl.hot{background:linear-gradient(90deg,#ff7a2d,#edd239)}
+.bar .nm{position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:58px;font-weight:900}
+@keyframes grow{from{width:0}}
+.donut{position:absolute;left:50%;top:560px;transform:translateX(-50%);width:520px;height:520px}
+.chips{position:absolute;left:70px;right:70px;top:1130px;display:flex;flex-wrap:wrap;gap:22px;justify-content:center}
+.chip{background:#fff;color:#07202b;border-radius:60px;padding:18px 36px;font-size:46px;font-weight:800;border-left:14px solid #ff8a3d}
+.big2{background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.2);border-radius:40px;padding:40px;margin:0 auto 40px;width:900px;text-align:center}
+.big2 .k{font-size:50px;font-weight:700}
+.big2 b{display:block;font-size:150px;font-weight:900;line-height:1.05}
+.offer{margin:40px auto 0;width:920px;background:linear-gradient(135deg,#edd239,#ffb02e);color:#07202b;border-radius:40px;padding:36px;text-align:center}
+.offer b{display:block;font-size:72px;font-weight:900;line-height:1.15}
+.offer span{font-size:46px;font-weight:800}
+.pill{display:inline-block;margin-top:34px;background:#e53935;font-size:46px;font-weight:800;padding:16px 40px;border-radius:60px}
+.cap{position:absolute;left:60px;right:60px;top:1500px;text-align:center;font-size:54px;font-weight:800;line-height:1.3;text-shadow:0 4px 18px rgba(0,0,0,.6);opacity:0}
+.cap span{color:#edd239}
+@keyframes capw{0%{opacity:0;transform:translateY(20px)}6%{opacity:1;transform:none}94%{opacity:1}100%{opacity:0}}
+.ring{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;border:3px solid rgba(237,210,57,.25);border-radius:50%;animation:ring 3s ease-out infinite both}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.3);opacity:0}}
+</style></head><body>
+<div class="bg"></div><div class="grid"></div><div class="prog"></div>
+<div class="logo"><img src="file:///home/claude/lg/logo.png">LAKSHYA GUJARAT</div>
+
+<!-- S1 0-3.4 -->
+<div class="sc" style="animation:win 3.4s 0s both linear">
+ <div class="ring" style="top:900px;animation-delay:0s"></div>
+ <div class="center" style="top:430px"><span class="tag pop" style="animation-delay:.15s">GSSSB • મુખ્ય સેવિકા 2027</span></div>
+ <div class="center" style="top:560px"><h1 class="up" style="animation-delay:.35s">પરીક્ષા<br><span class="y">પદ્ધતિ</span></h1></div>
+ <div class="center" style="top:960px"><div class="stat pop" style="animation-delay:.9s"><b class="y" data-c="0,200,0.9,0.9">0</b><span>ગુણ</span></div><div class="stat pop" style="animation-delay:1.3s"><b data-c="0,3,1.3,0.6">0</b><span>કલાક</span></div></div>
+</div>
+<!-- S2 3.4-7.4 -->
+<div class="sc" style="animation:win 4s 3.4s both linear">
+ <div class="center" style="top:440px"><h2 class="up" style="animation-delay:3.55s">આ વખતે શું <span class="y">બદલાયું?</span></h2></div>
+ <div class="center" style="top:740px"><div class="vs">
+  <div class="card lft" style="animation-delay:3.9s;opacity:.0"><div class="k">જૂની પદ્ધતિ</div><b style="opacity:.6">150</b><i style="opacity:.6">90 મિનિટ</i></div>
+  <div class="arrow pop" style="animation-delay:4.5s">→</div>
+  <div class="card new pop" style="animation-delay:4.9s"><div class="k y">નવી પદ્ધતિ</div><b class="y">200</b><i>3 કલાક</i></div>
+ </div></div>
+</div>
+<!-- S3 7.4-15.6 -->
+<div class="sc" style="animation:win 8.2s 7.4s both linear">
+ <div class="center" style="top:430px"><h2 class="up" style="animation-delay:7.55s">ગુણની <span class="y">વહેંચણી</span></h2></div>
+ <div class="bars">
+  <div class="bar lft" style="animation-delay:8.0s"><div class="lb">સામાન્ય જ્ઞાન</div><div class="tr"><div class="fl" style="width:35%;animation:grow .8s 8.1s ease-out both"></div><div class="nm" data-c="0,35,8.1,.8">0</div></div></div>
+  <div class="bar lft" style="animation-delay:9.2s"><div class="lb">ગુજરાતી</div><div class="tr"><div class="fl" style="width:20%;animation:grow .8s 9.3s ease-out both"></div><div class="nm" data-c="0,20,9.3,.8">0</div></div></div>
+  <div class="bar lft" style="animation-delay:10.4s"><div class="lb">અંગ્રેજી</div><div class="tr"><div class="fl" style="width:20%;animation:grow .8s 10.5s ease-out both"></div><div class="nm" data-c="0,20,10.5,.8">0</div></div></div>
+  <div class="bar lft" style="animation-delay:11.6s"><div class="lb">ગણિત-રીઝનિંગ</div><div class="tr"><div class="fl" style="width:25%;animation:grow .8s 11.7s ease-out both"></div><div class="nm" data-c="0,25,11.7,.8">0</div></div></div>
+  <div class="bar lft" style="animation-delay:12.8s"><div class="lb o">જગ્યા સંબંધિત</div><div class="tr"><div class="fl hot" style="width:100%;animation:grow 1.1s 12.9s ease-out both"></div><div class="nm" style="color:#07202b" data-c="0,100,12.9,1.1">0</div></div></div>
+ </div>
+ <div class="center" style="top:1290px"><span class="tag pop" style="animation-delay:14.3s;font-size:52px">કુલ = 200 ગુણ</span></div>
+</div>
+<!-- S4 15.6-21 -->
+<div class="sc" style="animation:win 5.4s 15.6s both linear">
+ <div class="center" style="top:400px"><h2 class="up" style="animation-delay:15.75s"><span class="o">100 ગુણ</span> = અડધું પેપર!</h2></div>
+ <svg class="donut pop" style="animation-delay:16s" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="26"/>
+  <circle id="arc" cx="100" cy="100" r="80" fill="none" stroke="#ff8a3d" stroke-width="26" stroke-linecap="round" stroke-dasharray="0 503" transform="rotate(-90 100 100)"/>
+  <text x="100" y="112" text-anchor="middle" font-family="AG" font-weight="900" font-size="46" fill="#fff" id="pct">0%</text></svg>
+ <div class="chips">
+  <div class="chip pop" style="animation-delay:17.7s">પોષણ</div><div class="chip pop" style="animation-delay:18.2s">ICDS-આંગણવાડી</div>
+  <div class="chip pop" style="animation-delay:18.7s">યોજનાઓ</div><div class="chip pop" style="animation-delay:19.2s">આરોગ્ય-રસીકરણ</div>
+  <div class="chip pop" style="animation-delay:19.7s">બાળ વિકાસ</div></div>
+</div>
+<!-- S5 21-25.6 -->
+<div class="sc" style="animation:win 4.6s 21s both linear">
+ <div class="center" style="top:420px"><h2 class="up" style="animation-delay:21.15s">ધ્યાન <span class="r">રાખો!</span></h2></div>
+ <div class="center" style="top:660px">
+  <div class="big2 pop" style="animation-delay:21.5s"><div class="k">ખોટો જવાબ</div><b class="r">−0.25</b><div class="k">ગુણ કપાશે</div></div>
+  <div class="big2 pop" style="animation-delay:22.8s"><div class="k">પાસ થવા ઓછામાં ઓછા</div><b class="g">40%</b></div>
+ </div>
+</div>
+<!-- S6 25.6-30.5 -->
+<div class="sc" style="animation:win 4.9s 25.6s both linear">
+ <div class="ring" style="top:760px"></div>
+ <div class="center" style="top:440px"><h2 class="up" style="animation-delay:25.75s">તૈયારી <span class="y">આજથી જ</span><br>શરૂ કરો 🔥</h2></div>
+ <div class="center" style="top:760px">
+  <div class="offer pop" style="animation-delay:26.5s"><b>5 મોક + 1 મેગા ટેસ્ટ</b><span>1200 પ્રશ્ન • સમજૂતી સાથે • માત્ર ₹49</span></div>
+  <div class="pill pop" style="animation-delay:27.4s">🎁 મફત ડેમો: t.me/lakshyagujarat</div>
+  <div class="up" style="animation-delay:28.2s;margin-top:40px;font-size:50px;font-weight:800">Follow કરો 👉 <span class="y">@lakshyagujarat</span></div>
+ </div>
+</div>
+<!-- captions -->
+<div class="cap" style="animation:capw 3.2s .2s both linear">મુખ્ય સેવિકાની <span>પરીક્ષા પદ્ધતિ</span> 30 સેકન્ડમાં</div>
+<div class="cap" style="animation:capw 3.8s 3.5s both linear">આ વખતે પેપર 150 નહીં, <span>200 ગુણ</span>નું છે</div>
+<div class="cap" style="animation:capw 8s 7.5s both linear">સૌથી વધુ ગુણ <span>જગ્યા સંબંધિત</span> વિભાગના</div>
+<div class="cap" style="animation:capw 5.2s 15.7s both linear">પોષણ અને ICDS પર <span>સૌથી વધુ</span> ધ્યાન આપો</div>
+<div class="cap" style="animation:capw 4.4s 21.1s both linear">અંદાજે જવાબ ન આપો, <span>ગુણ કપાશે</span></div>
+<div class="cap" style="animation:capw 4.7s 25.7s both linear"><span>Save</span> કરો અને મિત્રને મોકલો</div>
+<script>
+function ease(x){return 1-Math.pow(1-Math.min(Math.max(x,0),1),3)}
+window.render=function(t){ // t seconds
+  document.querySelectorAll('[data-c]').forEach(el=>{const [a,b,s,d]=el.dataset.c.split(',').map(Number);el.textContent=Math.round(a+(b-a)*ease((t-s)/d))});
+  const f=ease((t-16.2)/1.4); document.getElementById('arc').setAttribute('stroke-dasharray',(503*0.5*f)+' 503');
+  document.getElementById('pct').textContent=Math.round(50*f)+'%';
+}
+</script></body></html>
