@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Lakshya Gujarat reel builder. python3 -I reel.py spec.json out.mp4
+spec = {"date":"4 ડિસેમ્બર 2026","mood":"quiz","seed":20261204,
+ "slides":[{"kind":"hook","title":"...","sub":"...","dur":2.5},
+           {"kind":"card","num":"1","title":"...","body":"...","gk":"...","dur":5},
+           {"kind":"question","q":"...","opts":["A ...","B ...","C ...","D ..."],"timer":3},
+           {"kind":"answer","q":"...","ans":"...","exp":"...","dur":4},
+           {"kind":"outro","dur":3.5}]}"""
+import json, os, sys, subprocess, shutil, html
+K = os.path.dirname(os.path.abspath(__file__))
+spec = json.load(open(sys.argv[1], encoding='utf-8')); out = os.path.abspath(sys.argv[2])
+W, H = 1080, 1920; e = html.escape
+T = os.path.join(K, 'reel_tmp'); shutil.rmtree(T, ignore_errors=True); os.makedirs(T)
+FONT = os.path.join(K, 'fonts', 'AnekGujarati.ttf')
+CSS = f"""@font-face{{font-family:AG;src:url('file://{FONT}');font-weight:100 900;font-stretch:75% 125%}}
+*{{box-sizing:border-box;margin:0;padding:0}}
+body{{width:{W}px;height:{H}px;font-family:AG;background:radial-gradient(circle at 50% 30%,#0a7a80,#015e63 55%,#013b3f);color:#fff;position:relative;overflow:hidden}}
+.top{{display:flex;align-items:center;gap:24px;padding:70px 60px 20px}}.top img{{width:140px;height:140px}}
+.top h1{{font-size:66px;font-weight:800;line-height:1}}.top p{{font-size:32px;color:#edd239;font-weight:700;margin-top:8px}}
+.date{{margin:6px 60px;display:inline-block;background:#edd239;color:#014448;font-size:40px;font-weight:800;padding:6px 34px;border-radius:40px}}
+.card{{position:absolute;left:56px;right:56px;top:500px;background:#fff;color:#14292a;border-radius:36px;padding:70px 50px 50px;border-left:22px solid #edd239}}
+.num{{position:absolute;top:-56px;left:40px;min-width:112px;height:112px;padding:0 20px;border-radius:56px;background:#edd239;color:#014448;font-size:58px;font-weight:800;display:flex;align-items:center;justify-content:center;border:8px solid #015e63}}
+.card h2{{font-size:64px;font-weight:800;color:#015e63;line-height:1.15}}
+.card .b{{font-size:50px;line-height:1.4;margin-top:22px;font-weight:500}}
+.gk{{margin-top:30px;background:#fff6d6;border-radius:22px;padding:22px 26px;font-size:42px;color:#a3540a;font-weight:700;line-height:1.3}}
+.opt{{margin-top:22px;border:4px solid #015e63;border-radius:24px;padding:18px 26px;font-size:48px;font-weight:600}}
+.opt.ok{{background:#1f9d55;border-color:#1f9d55;color:#fff}}
+.timer{{position:absolute;left:50%;transform:translateX(-50%);bottom:300px;width:190px;height:190px;border-radius:50%;background:#edd239;color:#014448;font-size:120px;font-weight:800;display:flex;align-items:center;justify-content:center;border:10px solid #fff}}
+.big{{position:absolute;left:60px;right:60px;top:540px;text-align:center}}
+.big h2{{font-size:104px;font-weight:800;line-height:1.12}}.big h3{{font-size:60px;color:#edd239;font-weight:800;margin-top:44px;line-height:1.25}}
+.big p{{font-size:46px;margin-top:40px;font-weight:500;line-height:1.5}}
+.ft{{position:absolute;bottom:0;left:0;right:0;background:#013b3f;border-top:8px solid #edd239;padding:28px 30px 64px;text-align:center;font-size:34px;font-weight:600;line-height:1.5}}.ft b{{color:#edd239}}"""
+FT = ("<div class='ft'>📲 Telegram &amp; 📸 Instagram: <b>@lakshyagujarat</b><br>▶️ YouTube: <b>@LakshyaGujarat-w4w</b> &nbsp;|&nbsp; 👍 <b>fb.com/lakshya.gujarat</b></div>")
+HEAD = (f"<div class='top'><img src='file://{K}/logo.png'><div><h1>Lakshya Gujarat</h1><p>GPSC • UPSC • Talati • GSSSB</p></div></div>"
+        f"<div class='date'>{e(spec.get('date',''))}</div>")
+def page(b): return f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{HEAD}{b}{FT}</body></html>"
+frames = []  # (html, dur, sfx)
+for s in spec['slides']:
+    k = s['kind']
+    if k == 'hook':
+        frames.append((page(f"<div class='big'><h2>{e(s['title'])}</h2><h3>{e(s.get('sub',''))}</h3></div>"), s.get('dur', 2.5), 'whoosh'))
+    elif k == 'card':
+        gk = f"<div class='gk'>📌 {e(s['gk'])}</div>" if s.get('gk') else ''
+        frames.append((page(f"<div class='card'><div class='num'>{e(str(s.get('num','')))}</div><h2>{e(s['title'])}</h2><div class='b'>{e(s.get('body',''))}</div>{gk}</div>"), s.get('dur', 5), 'whoosh'))
+    elif k == 'question':
+        opts = ''.join(f"<div class='opt'>{e(o)}</div>" for o in s['opts'])
+        base = f"<div class='card'><div class='num'>❓</div><h2>{e(s['q'])}</h2>{opts}</div>"
+        frames.append((page(base), s.get('read', 2.5), 'whoosh'))
+        for t in range(int(s.get('timer', 3)), 0, -1):
+            frames.append((page(base + f"<div class='timer'>{t}</div>"), 1.0, 'tick'))
+    elif k == 'answer':
+        opts = ''.join(f"<div class='opt{' ok' if o == s['ans'] else ''}'>{e(o)}{' ✅' if o == s['ans'] else ''}</div>" for o in s.get('opts', [s['ans']]))
+        exp = f"<div class='gk'>💡 {e(s['exp'])}</div>" if s.get('exp') else ''
+        frames.append((page(f"<div class='card'><div class='num'>✅</div><h2>{e(s['q'])}</h2>{opts}{exp}</div>"), s.get('dur', 4), 'ding'))
+    elif k == 'outro':
+        frames.append((page("<div class='big'><h2>ફોલો કરો 🙏</h2><h3>જવાબ કોમેન્ટમાં લખો 👇<br>સેવ કરો • શેર કરો</h3><p>રોજ નવું કરંટ અફેર્સ, ક્વિઝ<br>અને ભરતી અપડેટ</p></div>"), s.get('dur', 3.5), 'whoosh'))
+clips, t0, cues = [], 0.0, []
+for i, (h, d, sfx) in enumerate(frames):
+    hp, pp, cp = (os.path.join(T, f'{i:03d}.{x}') for x in ('html', 'png', 'mp4'))
+    open(hp, 'w', encoding='utf-8').write(h)
+    subprocess.run(['google-chrome', '--headless', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
+                    f'--screenshot={pp}', f'--window-size={W},{H}', hp], check=True, capture_output=True)
+    fade = ',fade=t=in:st=0:d=0.25' if sfx != 'tick' else ''
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-t', f'{d}', '-i', pp, '-vf', f'fps=30,format=yuv420p{fade}',
+                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', cp], check=True)
+    clips.append(cp); cues.append((t0, sfx)); t0 += d
+total = t0
+lst = os.path.join(T, 'list.txt'); open(lst, 'w').write(''.join(f"file '{c}'\n" for c in clips))
+vid = os.path.join(T, 'v.mp4'); subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', vid], check=True)
+mus = os.path.join(T, 'm.wav')
+subprocess.run([sys.executable, '-I', os.path.join(K, 'gen_music.py'), spec.get('mood', 'energetic'), f'{total:.2f}', mus, str(spec.get('seed', 1))], check=True)
+inputs = ['-i', vid, '-i', mus]; filt = ['[1:a]volume=0.55[m]']; mix = ['[m]']
+for j, (ts, sfx) in enumerate(cues):
+    inputs += ['-i', os.path.join(K, 'music', f'sfx_{sfx}.wav')]; ms = int(ts * 1000)
+    filt.append(f'[{j+2}:a]volume={0.5 if sfx != "whoosh" else 0.35},adelay={ms}|{ms}[s{j}]'); mix.append(f'[s{j}]')
+filt.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0,alimiter=limit=0.95[a]")
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *inputs, '-filter_complex', ';'.join(filt), '-map', '0:v', '-map', '[a]',
+                '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-t', f'{total:.2f}', '-movflags', '+faststart', out], check=True)
+print('ok', out, f'{total:.1f}s')
+
