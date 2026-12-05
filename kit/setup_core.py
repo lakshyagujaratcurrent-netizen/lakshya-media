@@ -73,5 +73,7 @@ subprocess.run(['google-chrome', '--headless', '--no-sandbox', '--disable-gpu', 
 Image.open(png).convert('RGB').save(out, quality=92); print('ok', out)
 """
 open(K + '/poster.py', 'w', encoding='utf-8').write(POSTER)
+_P = '/home/claude/lakshya-media/kit/poster.py'
+if os.path.exists(_P): shutil.copy(_P, K + '/poster.py')  # newer poster (with carousel)
 print('Lakshya Gujarat kit ready at', K)
 
