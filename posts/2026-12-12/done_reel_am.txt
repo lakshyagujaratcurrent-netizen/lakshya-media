@@ -1,0 +1,4 @@
+instagram_media_id: 18114647249236056
+facebook_video_id: 1229295239567280
+facebook_post_id: 1478905135311461_122110321599569539
+youtube: failed (Windsor daily upload limit 1/day reached)
