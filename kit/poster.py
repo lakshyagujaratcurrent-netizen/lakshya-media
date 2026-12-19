@@ -26,7 +26,7 @@ CSS = FF + """*{box-sizing:border-box;margin:0;padding:0}body{width:1080px;heigh
 .it h4{font-size:54px;font-weight:800;color:#0b2a5b;line-height:1.15}.it .b{font-size:44px;line-height:1.35;margin-top:8px;font-weight:500}
 .it i{display:block;font-style:normal;font-size:37px;color:#a3540a;font-weight:700;margin-top:12px;line-height:1.3}"""
 HEAD = "<div class='hd'><img src='file://%s/logo.png'><div><h1>Lakshya Gujarat</h1><p>દૈનિક કરંટ અફેર્સ</p></div></div>" % K
-FT = "<div class='ft'>Save કરો 📌 &nbsp;|&nbsp; Instagram: <b>@lakshya_gujarat</b></div>"
+FT = "<div class='ft'>Save કરો 📌 &nbsp;|&nbsp; Telegram: <b>t.me/LakshayGujrat</b></div>"
 def shot(body, path):
     hp = path[:-4] + '.html'; pp = path[:-4] + '.png'
     open(hp, 'w', encoding='utf-8').write(f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{body}</body></html>")

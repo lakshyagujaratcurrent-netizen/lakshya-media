@@ -50,7 +50,7 @@ body{{width:1240px;height:1754px;font-family:AG;background:#f2f4f9;color:#101b33
 <div class='hd'><img src='file://{K}/logo.png'><div class='tx'><h1>Lakshya Gujarat</h1><div class='ln'></div><h2>દૈનિક કરંટ અફેર્સ</h2><div class='ex'>સ્પર્ધાત્મક પરીક્ષાઓ • GPSC, UPSC, Talati</div></div></div>
 <div class='dt'><span>%%DATE%%</span></div>
 <div class='wrap'>%%ITEMS%%</div>
-<div class='ft'>📸 Instagram: <b>@lakshya_gujarat</b> &nbsp;|&nbsp; ▶️ YouTube: <b>@Lakshya_Gujarat</b><br>GPSC • GSSSB • તલાટી • પોલીસ • રોજ નવું શીખો</div>
+<div class='ft'>📲 Telegram: <b>t.me/LakshayGujrat</b> &nbsp;|&nbsp; 📸 Instagram: <b>@lakshya_gujarat</b><br>▶️ YouTube: <b>@Lakshya_Gujarat</b> &nbsp;|&nbsp; GPSC • GSSSB • તલાટી • પોલીસ • રોજ નવું શીખો</div>
 </body></html>"""
 open(K + '/template.html', 'w', encoding='utf-8').write(TPL)
 SR = 44100
