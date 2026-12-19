@@ -28,6 +28,10 @@ BADGE = f"""<html><head><meta charset='utf-8'><style>{FF}html,body{{margin:0;bac
 <text x='800' y='1415' font-family='AG' font-weight='700' font-size='100' fill='#edd239' text-anchor='middle'>સ્પર્ધાત્મક પરીક્ષાઓ</text>
 <circle cx='200' cy='900' r='22' fill='#edd239'/><circle cx='1400' cy='900' r='22' fill='#edd239'/></svg></body></html>"""
 shot(BADGE, K + '/logo.png', 800, 800, True)
+# Mahesh's own logo (19 Dec 2026): always use it when present
+_U = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'logo_user.png')
+for _c in (_U, '/home/claude/lakshya-media/kit/logo_user.png'):
+    if os.path.exists(_c): shutil.copy(_c, K + '/logo.png'); break
 TPL = f"""<html><head><meta charset='utf-8'><style>{FF}
 *{{box-sizing:border-box;margin:0;padding:0}}
 body{{width:1240px;height:1754px;font-family:AG;background:#eef5f4;color:#14292a;position:relative}}
