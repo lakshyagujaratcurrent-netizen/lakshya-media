@@ -3,7 +3,7 @@
 # નીચે જે લીટી ભરેલી હોય ફક્ત તે જ caption, description, footer અને Telegram લખાણમાં વાપરો. ખાલી હોય તો કોઈ લિંક નહીં.
 TELEGRAM:
 INSTAGRAM: 📸 Instagram: @lakshya_gujarat (instagram.com/lakshya_gujarat)
-YOUTUBE:
+YOUTUBE: ▶️ YouTube: @Lakshya_Gujarat (youtube.com/@Lakshya_Gujarat)
 FACEBOOK:
 THREADS:
 EMAIL:

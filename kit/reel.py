@@ -30,7 +30,7 @@ body{{width:{W}px;height:{H}px;font-family:AG;background:radial-gradient(circle 
 .big h2{{font-size:104px;font-weight:800;line-height:1.12}}.big h3{{font-size:60px;color:#e3b04b;font-weight:800;margin-top:44px;line-height:1.25}}
 .big p{{font-size:46px;margin-top:40px;font-weight:500;line-height:1.5}}
 .ft{{position:absolute;bottom:0;left:0;right:0;background:#061a3a;border-top:8px solid #e3b04b;padding:28px 30px 64px;text-align:center;font-size:34px;font-weight:600;line-height:1.5}}.ft b{{color:#e3b04b}}"""
-FT = ("<div class='ft'>📸 Instagram: <b>@lakshya_gujarat</b><br>GPSC • GSSSB • તલાટી • પોલીસ • રોજ નવું શીખો</div>")
+FT = ("<div class='ft'>📸 Instagram: <b>@lakshya_gujarat</b><br>▶️ YouTube: <b>@Lakshya_Gujarat</b></div>")
 HEAD = (f"<div class='top'><img src='file://{K}/logo.png'><div><h1>Lakshya Gujarat</h1><p>GPSC • UPSC • Talati • GSSSB</p></div></div>"
         f"<div class='date'>{e(spec.get('date',''))}</div>")
 THEMES = {  # spec["theme"]: visual variety so reels do not look the same every day
