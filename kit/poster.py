@@ -12,18 +12,18 @@ Image.open(png).convert('RGB').save(out, quality=92); print('ok', out)
 # ---- Instagram carousel (1080x1350): cover + 2 items per slide + full poster ----
 import os, datetime
 FF = "@font-face{font-family:AG;src:url('file://%s/fonts/AnekGujarati.ttf');font-weight:100 900}" % K
-CSS = FF + """*{box-sizing:border-box;margin:0;padding:0}body{width:1080px;height:1350px;font-family:AG;background:#eef5f4;color:#14292a;position:relative;overflow:hidden}
-.hd{background:#015e63;color:#fff;padding:26px 44px;display:flex;align-items:center;gap:24px;border-bottom:10px solid #edd239}.hd img{width:110px;height:110px}
-.hd h1{font-size:58px;font-weight:800;line-height:1}.hd p{font-size:30px;color:#edd239;font-weight:700;margin-top:6px}
-.pg{position:absolute;top:50px;right:40px;background:#edd239;color:#014448;font-size:30px;font-weight:800;padding:4px 22px;border-radius:30px}
-.ft{position:absolute;bottom:0;left:0;right:0;background:#015e63;color:#fff;text-align:center;font-size:30px;font-weight:600;padding:18px;border-top:8px solid #edd239}.ft b{color:#edd239}
-.cv{position:absolute;top:150px;bottom:80px;left:0;right:0;padding:36px 56px;display:flex;flex-direction:column;justify-content:center}.cv .dt{align-self:flex-start}.cv .dt{display:inline-block;background:#edd239;color:#014448;font-size:40px;font-weight:800;padding:6px 34px;border-radius:40px}
-.cv h2{font-size:112px;font-weight:900;color:#015e63;line-height:1.08;margin:30px 0 14px}.cv h3{font-size:46px;font-weight:700;color:#a3540a;margin-bottom:22px}
+CSS = FF + """*{box-sizing:border-box;margin:0;padding:0}body{width:1080px;height:1350px;font-family:AG;background:#f2f4f9;color:#101b33;position:relative;overflow:hidden}
+.hd{background:#0b2a5b;color:#fff;padding:26px 44px;display:flex;align-items:center;gap:24px;border-bottom:10px solid #e3b04b}.hd img{width:110px;height:110px}
+.hd h1{font-size:58px;font-weight:800;line-height:1}.hd p{font-size:30px;color:#e3b04b;font-weight:700;margin-top:6px}
+.pg{position:absolute;top:50px;right:40px;background:#e3b04b;color:#081f45;font-size:30px;font-weight:800;padding:4px 22px;border-radius:30px}
+.ft{position:absolute;bottom:0;left:0;right:0;background:#0b2a5b;color:#fff;text-align:center;font-size:30px;font-weight:600;padding:18px;border-top:8px solid #e3b04b}.ft b{color:#e3b04b}
+.cv{position:absolute;top:150px;bottom:80px;left:0;right:0;padding:36px 56px;display:flex;flex-direction:column;justify-content:center}.cv .dt{align-self:flex-start}.cv .dt{display:inline-block;background:#e3b04b;color:#081f45;font-size:40px;font-weight:800;padding:6px 34px;border-radius:40px}
+.cv h2{font-size:112px;font-weight:900;color:#0b2a5b;line-height:1.08;margin:30px 0 14px}.cv h3{font-size:46px;font-weight:700;color:#a3540a;margin-bottom:22px}
 .cv li{font-size:44px;font-weight:600;list-style:none;margin:10px 0;padding-left:44px;position:relative;line-height:1.25}.cv li:before{content:'✓';position:absolute;left:0;color:#1f9d55;font-weight:900}
-.sw{position:absolute;bottom:105px;right:56px;font-size:44px;font-weight:800;color:#015e63}
-.wr{position:absolute;top:150px;bottom:80px;left:0;right:0;display:flex;flex-direction:column;justify-content:space-evenly}.it{margin:0 44px;background:#fff;border-left:16px solid #015e63;border-radius:22px;padding:30px 34px;box-shadow:0 3px 10px rgba(0,60,60,.15)}
-.it .n{display:inline-flex;width:72px;height:72px;border-radius:50%;background:#edd239;color:#014448;font-size:40px;font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
-.it h4{font-size:54px;font-weight:800;color:#015e63;line-height:1.15}.it .b{font-size:44px;line-height:1.35;margin-top:8px;font-weight:500}
+.sw{position:absolute;bottom:105px;right:56px;font-size:44px;font-weight:800;color:#0b2a5b}
+.wr{position:absolute;top:150px;bottom:80px;left:0;right:0;display:flex;flex-direction:column;justify-content:space-evenly}.it{margin:0 44px;background:#fff;border-left:16px solid #0b2a5b;border-radius:22px;padding:30px 34px;box-shadow:0 3px 10px rgba(0,60,60,.15)}
+.it .n{display:inline-flex;width:72px;height:72px;border-radius:50%;background:#e3b04b;color:#081f45;font-size:40px;font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
+.it h4{font-size:54px;font-weight:800;color:#0b2a5b;line-height:1.15}.it .b{font-size:44px;line-height:1.35;margin-top:8px;font-weight:500}
 .it i{display:block;font-style:normal;font-size:37px;color:#a3540a;font-weight:700;margin-top:12px;line-height:1.3}"""
 HEAD = "<div class='hd'><img src='file://%s/logo.png'><div><h1>Lakshya Gujarat</h1><p>દૈનિક કરંટ અફેર્સ</p></div></div>" % K
 FT = "<div class='ft'>Save કરો 📌 &nbsp;|&nbsp; Telegram: <b>t.me/lakshyagujarat</b></div>"

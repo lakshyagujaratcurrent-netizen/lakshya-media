@@ -14,22 +14,22 @@ T = os.path.join(K, 'reel_tmp'); shutil.rmtree(T, ignore_errors=True); os.makedi
 FONT = os.path.join(K, 'fonts', 'AnekGujarati.ttf')
 CSS = f"""@font-face{{font-family:AG;src:url('file://{FONT}');font-weight:100 900;font-stretch:75% 125%}}
 *{{box-sizing:border-box;margin:0;padding:0}}
-body{{width:{W}px;height:{H}px;font-family:AG;background:radial-gradient(circle at 50% 30%,#0a7a80,#015e63 55%,#013b3f);color:#fff;position:relative;overflow:hidden}}
+body{{width:{W}px;height:{H}px;font-family:AG;background:radial-gradient(circle at 50% 30%,#0a7a80,#0b2a5b 55%,#061a3a);color:#fff;position:relative;overflow:hidden}}
 .top{{display:flex;align-items:center;gap:24px;padding:70px 60px 20px}}.top img{{width:140px;height:140px}}
-.top h1{{font-size:66px;font-weight:800;line-height:1}}.top p{{font-size:32px;color:#edd239;font-weight:700;margin-top:8px}}
-.date{{margin:6px 60px;display:inline-block;background:#edd239;color:#014448;font-size:40px;font-weight:800;padding:6px 34px;border-radius:40px}}
-.card{{position:absolute;left:56px;right:56px;top:500px;background:#fff;color:#14292a;border-radius:36px;padding:70px 50px 50px;border-left:22px solid #edd239}}
-.num{{position:absolute;top:-56px;left:40px;min-width:112px;height:112px;padding:0 20px;border-radius:56px;background:#edd239;color:#014448;font-size:58px;font-weight:800;display:flex;align-items:center;justify-content:center;border:8px solid #015e63}}
-.card h2{{font-size:64px;font-weight:800;color:#015e63;line-height:1.15}}
+.top h1{{font-size:66px;font-weight:800;line-height:1}}.top p{{font-size:32px;color:#e3b04b;font-weight:700;margin-top:8px}}
+.date{{margin:6px 60px;display:inline-block;background:#e3b04b;color:#081f45;font-size:40px;font-weight:800;padding:6px 34px;border-radius:40px}}
+.card{{position:absolute;left:56px;right:56px;top:500px;background:#fff;color:#101b33;border-radius:36px;padding:70px 50px 50px;border-left:22px solid #e3b04b}}
+.num{{position:absolute;top:-56px;left:40px;min-width:112px;height:112px;padding:0 20px;border-radius:56px;background:#e3b04b;color:#081f45;font-size:58px;font-weight:800;display:flex;align-items:center;justify-content:center;border:8px solid #0b2a5b}}
+.card h2{{font-size:64px;font-weight:800;color:#0b2a5b;line-height:1.15}}
 .card .b{{font-size:50px;line-height:1.4;margin-top:22px;font-weight:500}}
 .gk{{margin-top:30px;background:#fff6d6;border-radius:22px;padding:22px 26px;font-size:42px;color:#a3540a;font-weight:700;line-height:1.3}}
-.opt{{margin-top:22px;border:4px solid #015e63;border-radius:24px;padding:18px 26px;font-size:48px;font-weight:600}}
+.opt{{margin-top:22px;border:4px solid #0b2a5b;border-radius:24px;padding:18px 26px;font-size:48px;font-weight:600}}
 .opt.ok{{background:#1f9d55;border-color:#1f9d55;color:#fff}}
-.timer{{position:absolute;left:50%;transform:translateX(-50%);bottom:300px;width:190px;height:190px;border-radius:50%;background:#edd239;color:#014448;font-size:120px;font-weight:800;display:flex;align-items:center;justify-content:center;border:10px solid #fff}}
+.timer{{position:absolute;left:50%;transform:translateX(-50%);bottom:300px;width:190px;height:190px;border-radius:50%;background:#e3b04b;color:#081f45;font-size:120px;font-weight:800;display:flex;align-items:center;justify-content:center;border:10px solid #fff}}
 .big{{position:absolute;left:60px;right:60px;top:540px;text-align:center}}
-.big h2{{font-size:104px;font-weight:800;line-height:1.12}}.big h3{{font-size:60px;color:#edd239;font-weight:800;margin-top:44px;line-height:1.25}}
+.big h2{{font-size:104px;font-weight:800;line-height:1.12}}.big h3{{font-size:60px;color:#e3b04b;font-weight:800;margin-top:44px;line-height:1.25}}
 .big p{{font-size:46px;margin-top:40px;font-weight:500;line-height:1.5}}
-.ft{{position:absolute;bottom:0;left:0;right:0;background:#013b3f;border-top:8px solid #edd239;padding:28px 30px 64px;text-align:center;font-size:34px;font-weight:600;line-height:1.5}}.ft b{{color:#edd239}}"""
+.ft{{position:absolute;bottom:0;left:0;right:0;background:#061a3a;border-top:8px solid #e3b04b;padding:28px 30px 64px;text-align:center;font-size:34px;font-weight:600;line-height:1.5}}.ft b{{color:#e3b04b}}"""
 FT = ("<div class='ft'>📲 Telegram &amp; 📸 Instagram: <b>@lakshyagujarat</b><br>▶️ YouTube: <b>@LakshyaGujarat-w4w</b> &nbsp;|&nbsp; 👍 <b>fb.com/lakshya.gujarat</b></div>")
 HEAD = (f"<div class='top'><img src='file://{K}/logo.png'><div><h1>Lakshya Gujarat</h1><p>GPSC • UPSC • Talati • GSSSB</p></div></div>"
         f"<div class='date'>{e(spec.get('date',''))}</div>")
