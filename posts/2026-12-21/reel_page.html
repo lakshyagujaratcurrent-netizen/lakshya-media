@@ -1,0 +1,101 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:AG;src:url('file:///home/claude/lg/fonts/AnekGujarati.ttf');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:AG;color:#fff;background:#0b2a5b;position:relative}
+.bg{position:absolute;inset:-60px;background:radial-gradient(circle at 50% 35%,#16407f,transparent 60%),linear-gradient(180deg,#0b2a5b,#061634);animation:drift 46s linear both}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(227,176,75,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(227,176,75,.07) 2px,transparent 2px),linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:180px 180px,180px 180px,36px 36px,36px 36px}
+.comp{position:absolute;left:50px;bottom:120px;font-size:120px;opacity:.25}
+@keyframes drift{from{transform:scale(1.05)}to{transform:scale(1.15) translateY(-30px)}}
+.prog{position:absolute;top:0;left:0;height:12px;background:#e3b04b;box-shadow:0 0 20px #e3b04b}
+@keyframes prog{from{width:0}to{width:100%}}
+.logo{position:absolute;top:150px;right:60px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:30px;letter-spacing:1px}
+.logo img{width:78px;height:78px;border-radius:50%;background:#fff;padding:3px}
+.ser{position:absolute;top:168px;left:60px;font-size:36px;font-weight:700;border:3px solid #e3b04b;border-radius:40px;padding:6px 24px;color:#e3b04b}.ser b{color:#fff}
+.sc{position:absolute;inset:0;opacity:0}
+@keyframes win{0%{opacity:0;transform:scale(1.04)}4%{opacity:1;transform:none}96%{opacity:1;transform:none}100%{opacity:0;transform:scale(.97)}}
+.pop{opacity:0;animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}@keyframes pop{from{opacity:0;transform:scale(.6) translateY(30px)}to{opacity:1;transform:none}}
+.up{opacity:0;animation:up .6s ease-out both}@keyframes up{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.lft{opacity:0;animation:lft .55s ease-out both}@keyframes lft{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;background:#e3b04b;color:#0b2a5b;font-weight:800;font-size:44px;padding:10px 34px;border-radius:50px}
+.pill{display:inline-block;background:#fff;color:#0b2a5b;font-weight:800;font-size:44px;padding:14px 36px;border-radius:50px}
+.center{position:absolute;left:50px;right:50px;text-align:center}
+h1{font-size:190px;font-weight:900;line-height:1.05;color:#e3b04b;text-shadow:0 10px 40px rgba(0,0,0,.4)}h2{font-size:82px;font-weight:900;line-height:1.2}
+.y{color:#e3b04b}
+.map{position:absolute;left:90px;top:300px}
+@keyframes pulse2{from{r:20;opacity:1}to{r:110;opacity:0}}
+.facts{position:absolute;left:70px;right:70px;top:1020px}
+.fr{background:rgba(255,255,255,.08);border-left:14px solid #e3b04b;border-radius:24px;padding:24px 30px;font-size:52px;font-weight:700;margin-bottom:26px;line-height:1.3}.fr b{color:#e3b04b}
+.big{display:inline-flex;align-items:center;gap:36px;background:rgba(255,255,255,.08);border:4px solid #e3b04b;border-radius:40px;padding:30px 60px}
+.big b{font-size:220px;font-weight:900;line-height:1}.big span{font-size:60px;font-weight:800;text-align:left;line-height:1.2}.big small{font-size:38px;opacity:.8;font-weight:600}
+.tl{position:absolute;left:90px;right:70px;top:620px;border-left:8px solid #e3b04b;padding-left:50px}
+.ti{position:relative;margin-bottom:60px}.ti:before{content:'';position:absolute;left:-75px;top:24px;width:42px;height:42px;border-radius:50%;background:#e3b04b;border:6px solid #0b2a5b}
+.ti b{display:block;font-size:96px;font-weight:900;color:#e3b04b;line-height:1}.ti span{font-size:52px;font-weight:700;line-height:1.3}.ti i{font-style:normal;color:#ffd98a}
+.g4{position:absolute;left:60px;right:60px;top:600px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.gc{background:#fffaf0;color:#0b2a5b;border-radius:34px;padding:30px 26px;text-align:center;border-bottom:12px solid #e3b04b}
+.gc em{font-style:normal;font-size:90px;display:block;line-height:1.1}.gc b{display:block;font-size:56px;font-weight:900;margin-top:8px}.gc span{display:block;font-size:38px;font-weight:600;line-height:1.25;margin-top:6px;color:#33466b}
+.badge2{display:inline-block;background:linear-gradient(135deg,#e3b04b,#ffd27a);color:#0b2a5b;border-radius:40px;padding:40px 60px;font-size:84px;font-weight:900;line-height:1.2}.badge2 small{display:block;font-size:44px;font-weight:700}
+.pr{display:flex;gap:30px;align-items:center;background:rgba(255,255,255,.08);border:3px solid rgba(227,176,75,.6);border-radius:34px;padding:34px;margin-bottom:40px}
+.pr em{font-style:normal;font-size:110px}.pr b{display:block;font-size:62px;font-weight:900;color:#e3b04b}.pr span{display:block;font-size:46px;font-weight:600;line-height:1.3}
+.opts{position:absolute;left:80px;right:80px;top:820px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.op{background:#fff;color:#0b2a5b;border-radius:28px;padding:26px 10px;font-size:56px;font-weight:800;text-align:center;border:5px solid #e3b04b}
+.op.ok.show{background:#1f9d55;color:#fff;border-color:#fff;box-shadow:0 0 50px rgba(31,157,85,.8)}
+.timer{position:absolute;left:50%;top:1150px;margin-left:-100px;width:200px;height:200px;border-radius:50%;background:#e3b04b;color:#0b2a5b;font-size:120px;font-weight:900;display:flex;align-items:center;justify-content:center;border:10px solid #fff;opacity:0}
+@keyframes tm{0%{opacity:0}5%{opacity:1}95%{opacity:1}100%{opacity:0}}
+.fol{display:inline-block;background:linear-gradient(135deg,#e3b04b,#ffcf6b);color:#0b2a5b;border-radius:40px;padding:34px 50px;font-size:62px;font-weight:900}
+.ring{position:absolute;left:50%;width:900px;height:900px;margin:-450px 0 0 -450px;border:3px solid rgba(227,176,75,.3);border-radius:50%;animation:ring 3s ease-out infinite both}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.3);opacity:0}}
+.cap{position:absolute;left:60px;right:60px;top:1590px;text-align:center;font-size:56px;font-weight:800;line-height:1.3;text-shadow:0 4px 18px rgba(0,0,0,.7);opacity:0}.cap span{color:#e3b04b}
+@keyframes capw{0%{opacity:0;transform:translateY(20px)}6%{opacity:1;transform:none}94%{opacity:1}100%{opacity:0}}
+</style></head><body>
+<div class="bg"></div><div class="grid"></div><div class="comp">🧭</div>
+<div class="prog" style="animation:prog 44.5s linear both"></div>
+<div class="logo"><img src="file:///home/claude/lg/logo.png">LAKSHYA GUJARAT</div>
+<div class="ser">જિલ્લા દર્શન • <b>1/34</b></div>
+<div class="sc" style="animation:win 4.00s 0.00s both linear"><div class="center" style="top:420px"><span class="tag pop" style="animation-delay:0.10s">📍 જિલ્લા દર્શન (1/34)</span></div>
+<div class="center" style="top:560px"><h1 class="up" style="animation-delay:0.30s">અમદાવાદ</h1></div>
+<div class="center" style="top:800px"><h2 class="up" style="animation-delay:0.80s">પરીક્ષામાં પૂછાતી<br><span class="y" data-c="0,10,1.0,1.2">0</span> <span class="y">વાત</span></h2></div>
+<div class="center" style="top:1180px"><span class="pill pop" style="animation-delay:1.80s">પોલીસ કોન્સ્ટેબલ • LRD • GSSSB</span></div></div>
+<div class="sc" style="animation:win 5.50s 4.00s both linear"><svg class="map pop" style="animation-delay:4.10s" viewBox="-20 -20 860.0 696.0" width="860.0" height="696.0">
+<path d="M202.1,280.2 L202.1,280.0 L215.6,266.3 L293.9,251.8 L264.7,306.8 L204.8,320.7 L140.3,351.0 L132.1,337.4 L101.5,341.7 L124.7,378.3 L285.7,540.7 L340.3,570.3 L373.7,567.2 L374.2,567.8 L434.4,546.7 L519.4,499.8 L544.6,436.8 L522.4,389.5 L570.5,340.3 L587.9,391.9 L576.2,434.0 L628.1,432.3 L596.2,453.4 L585.8,491.6 L586.1,492.2 L586.3,492.4 L586.7,492.9 L586.8,493.1 L586.8,493.2 L586.7,493.4 L630.4,563.2 L618.9,606.7 L614.0,620.7 L603.1,654.0 L632.7,643.3 L665.6,656.0 L692.8,645.0 L693.5,612.4 L698.0,570.9 L703.3,579.8 L716.0,581.8 L750.6,574.2 L758.0,535.4 L719.5,513.2 L762.6,473.9 L812.3,458.9 L750.3,459.0 L745.0,410.1 L789.1,393.9 L789.3,392.8 L788.9,388.6 L783.3,387.3 L782.9,387.3 L792.1,373.2 L786.8,366.7 L787.2,366.2 L780.7,335.4 L796.9,334.8 L793.8,322.1 L792.4,324.4 L792.4,324.8 L787.2,324.4 L780.9,316.2 L786.7,311.9 L801.9,298.9 L820.0,296.3 L817.1,252.8 L812.1,235.7 L787.5,206.0 L720.6,179.9 L724.4,155.2 L684.2,130.9 L692.6,103.2 L646.7,73.3 L649.9,30.0 L625.5,52.7 L543.8,22.6 L516.9,0.0 L485.9,14.0 L385.9,2.1 L389.2,43.5 L347.5,69.4 L316.9,40.6 L255.7,58.8 L244.4,76.6 L187.5,59.2 L90.0,70.4 L76.3,105.2 L26.3,105.5 L0.0,157.8 L63.2,130.1 L32.8,180.3 L62.8,220.9 L135.6,265.3 L202.1,280.2Z M202.1,280.2 L202.1,280.0 L202.1,280.2Z M586.7,493.2 L586.8,493.1 L586.7,492.9 L586.3,492.4 L586.1,492.2 L585.8,491.6 L586.7,493.2Z M586.7,493.4 L586.8,493.2 L586.7,493.2 L586.7,493.4Z " fill="rgba(227,176,75,.10)" stroke="#e3b04b" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="582.2" cy="239.8" r="70" fill="rgba(255,90,90,.25)" stroke="#ff5a5a" stroke-width="4" class="pulse2" style="animation:pulse2 1.6s 4.60s infinite both"/>
+<circle cx="582.2" cy="239.8" r="16" fill="#ff5a5a" stroke="#fff" stroke-width="5"/>
+<text x="608.2" y="217.8" font-family="AG" font-weight="900" font-size="44" fill="#fff">અમદાવાદ</text></svg>
+<div class="facts"><div class="fr lft" style="animation-delay:5.00s">🏛️ મુખ્ય મથક: <b>અમદાવાદ</b></div><div class="fr lft" style="animation-delay:5.80s">🌊 મુખ્ય નદી: <b>સાબરમતી</b></div></div></div>
+<div class="sc" style="animation:win 5.00s 9.50s both linear"><div class="center" style="top:400px"><h2 class="up" style="animation-delay:9.60s">વહીવટી <span class="y">ઓળખ</span></h2></div>
+<div class="center" style="top:640px"><div class="big pop" style="animation-delay:10.00s"><b class="y" data-c="0,9,10.10,1">0</b><span>ગ્રામ્ય તાલુકા<br><small>(જિલ્લા પંચાયત મુજબ)</small></span></div></div>
+<div class="facts" style="top:1080px"><div class="fr lft" style="animation-delay:11.10s">✂️ <b>ગાંધીનગર</b> (1964) અને <b>બોટાદ</b> (2013) જિલ્લા બનાવવા અમદાવાદમાંથી ભાગ અપાયો</div></div></div>
+<div class="sc" style="animation:win 5.00s 14.50s both linear"><div class="center" style="top:400px"><h2 class="up" style="animation-delay:14.60s">ઇતિહાસની <span class="y">તારીખો</span></h2></div>
+<div class="tl"><div class="ti lft" style="animation-delay:15.00s"><b>1411</b><span>સુલતાન <i>અહમદશાહ</i>એ સાબરમતી કિનારે શહેર વસાવ્યું</span></div>
+<div class="ti lft" style="animation-delay:16.00s"><b>1451</b><span><i>કાંકરિયા</i> તળાવ બન્યું (કુતુબુદ્દીન)</span></div>
+<div class="ti lft" style="animation-delay:17.00s"><b>2017</b><span>ભારતનું પહેલું <i>UNESCO વર્લ્ડ હેરિટેજ સિટી</i></span></div></div></div>
+<div class="sc" style="animation:win 5.50s 19.50s both linear"><div class="center" style="top:400px"><h2 class="up" style="animation-delay:19.60s">જાણીતાં <span class="y">સ્થળ</span></h2></div>
+<div class="g4"><div class="gc pop" style="animation-delay:20.00s"><em>🏺</em><b>લોથલ</b><span>હડપ્પા બંદર, ધોળકા તાલુકો</span></div>
+<div class="gc pop" style="animation-delay:20.70s"><em>🦩</em><b>નળ સરોવર</b><span>પક્ષી અભયારણ્ય, રામસર સાઇટ (2012)</span></div>
+<div class="gc pop" style="animation-delay:21.40s"><em>🕊️</em><b>સાબરમતી આશ્રમ</b><span>ગાંધીજી, 1917</span></div>
+<div class="gc pop" style="animation-delay:22.10s"><em>🏏</em><b>મોદી સ્ટેડિયમ</b><span>વિશ્વનું સૌથી મોટું ક્રિકેટ સ્ટેડિયમ</span></div></div></div>
+<div class="sc" style="animation:win 5.00s 25.00s both linear"><div class="center" style="top:400px"><h2 class="up" style="animation-delay:25.10s">ઉદ્યોગ અને <span class="y">ઓળખ</span></h2></div>
+<div class="center" style="top:620px"><div class="badge2 pop" style="animation-delay:25.50s">🧵 "ભારતનું માન્ચેસ્ટર"<small>કાપડ મિલોને કારણે</small></div></div>
+<div class="facts" style="top:1000px"><div class="fr lft" style="animation-delay:26.40s">🏭 <b>ધોલેરા</b>: સ્પેશિયલ ઇન્વેસ્ટમેન્ટ રીજન (SIR)</div><div class="fr lft" style="animation-delay:27.20s">🚗 <b>સાણંદ</b>: ઑટોમોબાઇલ અને ચિપ ઉદ્યોગ</div></div></div>
+<div class="sc" style="animation:win 4.50s 30.00s both linear"><div class="center" style="top:400px"><h2 class="up" style="animation-delay:30.10s">જાણીતા <span class="y">મહાનુભાવ</span></h2></div>
+<div class="facts" style="top:640px"><div class="pr pop" style="animation-delay:30.50s"><em>🚀</em><div><b>ડૉ. વિક્રમ સારાભાઈ</b><span>જન્મ અમદાવાદ, ભારતીય અવકાશ કાર્યક્રમના પિતા</span></div></div>
+<div class="pr pop" style="animation-delay:31.50s"><em>🇮🇳</em><div><b>સરદાર વલ્લભભાઈ પટેલ</b><span>અમદાવાદ નગરપાલિકાના પ્રમુખ રહ્યા</span></div></div></div></div>
+<div class="sc" style="animation:win 5.50s 34.50s both linear"><div class="center" style="top:380px"><span class="tag pop" style="animation-delay:34.60s">❓ પરીક્ષામાં પૂછાયેલું</span></div>
+<div class="center" style="top:520px"><h2 class="up" style="animation-delay:34.80s">અમદાવાદ શહેરની<br>સ્થાપના કોણે કરી?</h2></div>
+<div class="opts"><div class="op lft" style="animation-delay:35.20s">A મહમૂદ બેગડો</div><div class="op lft ok" style="animation-delay:35.40s">B અહમદશાહ</div><div class="op lft" style="animation-delay:35.60s">C કુતુબુદ્દીન</div><div class="op lft" style="animation-delay:35.80s">D સિદ્ધરાજ</div></div>
+<div class="timer" style="animation:tm 3s 36.30s both"><span data-c="3,0,36.30,3,1">3</span></div>
+<div class="center up" style="top:1240px;animation-delay:39.40s"><span class="pill">✅ B અહમદશાહ, ઈ.સ. 1411</span></div></div>
+<div class="sc" style="animation:win 4.50s 40.00s both linear"><div class="ring" style="top:860px"></div><div class="center" style="top:420px"><span class="tag pop" style="animation-delay:40.10s">કાલે: અમરેલી (2/34) 🦁</span></div>
+<div class="center" style="top:600px"><h2 class="up" style="animation-delay:40.40s">34 જિલ્લાની <span class="y">series</span><br>એક પણ ચૂકશો નહીં</h2></div>
+<div class="center" style="top:960px"><div class="fol pop" style="animation-delay:41.00s">Save કરો 📌 અને મિત્રને મોકલો</div>
+<div class="up" style="animation-delay:41.50s;margin-top:50px;font-size:58px;font-weight:800">Follow કરો 👉 <span class="y">@lakshya_gujarat</span></div></div></div>
+<div class="cap" style="animation:capw 3.70s 0.15s both linear">અમદાવાદ જિલ્લાની <span>10 ખાસ વાત</span></div>
+<div class="cap" style="animation:capw 5.20s 4.15s both linear">ગુજરાતના નકશામાં <span>અમદાવાદ</span></div>
+<div class="cap" style="animation:capw 4.70s 9.65s both linear"><span>9</span> ગ્રામ્ય તાલુકા</div>
+<div class="cap" style="animation:capw 4.70s 14.65s both linear"><span>1411</span>: અહમદશાહે સ્થાપના કરી</div>
+<div class="cap" style="animation:capw 5.20s 19.65s both linear"><span>લોથલ</span> અને <span>નળ સરોવર</span> યાદ રાખો</div>
+<div class="cap" style="animation:capw 4.70s 25.15s both linear"><span>ભારતનું માન્ચેસ્ટર</span></div>
+<div class="cap" style="animation:capw 4.20s 30.15s both linear"><span>વિક્રમ સારાભાઈ</span> અમદાવાદના</div>
+<div class="cap" style="animation:capw 5.20s 34.65s both linear">3 સેકન્ડમાં <span>જવાબ</span> આપો</div>
+<div class="cap" style="animation:capw 4.20s 40.15s both linear">કાલે <span>અમરેલી</span>, ફોલો કરો</div>
+<script>function ease(x){return 1-Math.pow(1-Math.min(Math.max(x,0),1),3)}
+window.render=function(t){document.querySelectorAll('[data-c]').forEach(el=>{const [a,b,s,d,lin]=el.dataset.c.split(',').map(Number);let f=Math.min(Math.max((t-s)/d,0),1);el.textContent=lin?(Math.ceil(a-(a-b)*f)||'✓'):Math.round(a+(b-a)*ease(f))});
+document.querySelectorAll('.op.ok').forEach(e=>e.classList.toggle('show',t>=39.30));}</script></body></html>
