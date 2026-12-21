@@ -1,0 +1,101 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:AG;src:url('file:///home/claude/lg/fonts/AnekGujarati.ttf');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:AG;color:#fff;background:#06170f;position:relative}
+.bg{position:absolute;inset:-60px;background:radial-gradient(circle at 50% 30%,rgba(46,140,80,.55),transparent 58%),radial-gradient(circle at 80% 90%,rgba(227,176,75,.20),transparent 45%),linear-gradient(180deg,#0b2a1a,#04100a);animation:drift 32s linear both}
+.leaf{position:absolute;inset:0;opacity:.07;background-image:radial-gradient(ellipse 30px 60px at 50% 50%,#9fe08a 60%,transparent 62%);background-size:160px 160px;transform:rotate(-20deg) scale(1.4)}
+@keyframes drift{from{transform:scale(1.05)}to{transform:scale(1.18) translateY(-40px)}}
+.prog{position:absolute;top:0;left:0;height:12px;background:#e3b04b;box-shadow:0 0 20px #e3b04b}
+@keyframes prog{from{width:0}to{width:100%}}
+.logo{position:absolute;top:150px;right:60px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:30px;letter-spacing:1px}
+.logo img{width:78px;height:78px;border-radius:50%;background:#fff;padding:3px}
+.sc{position:absolute;inset:0;opacity:0}
+@keyframes win{0%{opacity:0;transform:scale(1.04)}4%{opacity:1;transform:none}96%{opacity:1;transform:none}100%{opacity:0;transform:scale(.97)}}
+.pop{opacity:0;animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(30px)}to{opacity:1;transform:none}}
+.up{opacity:0;animation:up .6s ease-out both}@keyframes up{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.lft{opacity:0;animation:lft .55s ease-out both}@keyframes lft{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;background:#e3b04b;color:#0b2a1a;font-weight:800;font-size:42px;padding:10px 34px;border-radius:50px}
+.center{position:absolute;left:50px;right:50px;text-align:center}
+h1{font-size:128px;font-weight:900;line-height:1.1}h2{font-size:80px;font-weight:900;line-height:1.2}
+.y{color:#e3b04b}
+.em{display:inline-block;font-size:120px;margin:0 22px}
+.trick{display:inline-block;background:#fff8e1;color:#14301f;border-radius:40px;padding:40px 50px;font-size:96px;font-weight:900;border:8px solid #e3b04b;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.c1{color:#d9821a}.c2{color:#1f9d55}.c3{color:#b8860b}.c4{color:#1679b8}
+.row4{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:900px;margin:0 auto}
+.mini{background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.25);border-radius:30px;padding:24px;font-size:66px;font-weight:800}
+.mini .c1{color:#ffb547}.mini .c2{color:#6ee07a}.mini .c3{color:#f2d36b}.mini .c4{color:#5fd3ff}
+.map{position:absolute;left:200px;top:300px;transform:scale(1);transform-origin:center}
+@keyframes pinin{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+.pin{opacity:0}
+@keyframes pulse{from{r:15;opacity:1}to{r:55;opacity:0}}
+.pcard{position:absolute;left:70px;right:70px;top:960px;background:rgba(5,25,15,.85);border:5px solid;border-radius:40px;padding:40px 44px 40px 44px;text-align:left}
+.sy{position:absolute;top:-60px;right:44px;width:120px;height:120px;border-radius:50%;color:#0b2a1a;font-size:62px;font-weight:900;display:flex;align-items:center;justify-content:center;border:6px solid #fff}
+.pe{font-size:90px;line-height:1}
+.pn{font-size:84px;font-weight:900;line-height:1.15;margin-top:10px}.pn span{font-size:52px;font-weight:700;opacity:.85}
+.pd{font-size:54px;font-weight:700;margin-top:14px}
+.pi{font-size:50px;font-weight:600;margin-top:16px;line-height:1.3;opacity:.95}
+.badge{display:inline-block;margin-top:20px;background:#e3b04b;color:#0b2a1a;font-size:42px;font-weight:800;padding:10px 26px;border-radius:30px}
+.opts{position:absolute;left:90px;right:90px;top:820px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.op{background:#fff;color:#14301f;border-radius:28px;padding:26px;font-size:60px;font-weight:800;text-align:center;border:5px solid #e3b04b}
+.op.ok.show{background:#1f9d55;color:#fff;border-color:#fff;box-shadow:0 0 50px rgba(31,157,85,.8)}
+.timer{position:absolute;left:50%;top:1180px;margin-left:-100px;width:200px;height:200px;border-radius:50%;background:#e3b04b;color:#0b2a1a;font-size:120px;font-weight:900;display:flex;align-items:center;justify-content:center;border:10px solid #fff;opacity:0}
+@keyframes tm{0%{opacity:0}5%{opacity:1}95%{opacity:1}100%{opacity:0}}
+.fol{display:inline-block;background:linear-gradient(135deg,#e3b04b,#ffcf6b);color:#0b2a1a;border-radius:40px;padding:34px 50px;font-size:62px;font-weight:900}
+.ring{position:absolute;left:50%;width:900px;height:900px;margin:-450px 0 0 -450px;border:3px solid rgba(227,176,75,.3);border-radius:50%;animation:ring 3s ease-out infinite both}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.3);opacity:0}}
+.cap{position:absolute;left:60px;right:60px;top:1560px;text-align:center;font-size:56px;font-weight:800;line-height:1.3;text-shadow:0 4px 18px rgba(0,0,0,.7);opacity:0}
+.cap span{color:#e3b04b}
+@keyframes capw{0%{opacity:0;transform:translateY(20px)}6%{opacity:1;transform:none}94%{opacity:1}100%{opacity:0}}
+</style></head><body>
+<div class="bg"></div><div class="leaf"></div><div class="prog" style="animation:prog 31.5s linear both"></div>
+<div class="logo"><img src="file:///home/claude/lg/logo.png">LAKSHYA GUJARAT</div>
+<div class="sc" style="animation:win 3.60s 0.00s both linear"><div class="center" style="top:380px"><span class="tag pop" style="animation-delay:0.10s">પોલીસ કોન્સ્ટેબલ • વનરક્ષક</span></div>
+<div class="center" style="top:520px"><h1 class="up" style="animation-delay:0.30s">ગુજરાતના<br><span class="y">4</span> રાષ્ટ્રીય ઉદ્યાન</h1></div>
+<div class="center" style="top:960px"><div class="em pop" style="animation-delay:0.90s">🦁</div><div class="em pop" style="animation-delay:1.10s">🌳</div><div class="em pop" style="animation-delay:1.30s">🦌</div><div class="em pop" style="animation-delay:1.50s">🪸</div></div>
+<div class="center" style="top:1180px"><h2 class="up" style="animation-delay:1.90s">1 લીટીમાં <span class="y">યાદ રાખો</span> 🧠</h2></div></div>
+<div class="sc" style="animation:win 4.00s 3.60s both linear"><div class="center" style="top:420px"><h2 class="up" style="animation-delay:3.70s">આજની <span class="y">ટ્રીક</span></h2></div>
+<div class="center" style="top:640px"><div class="trick pop" style="animation-delay:4.10s"><b class="c1">ગી</b>તા <b class="c2">વાં</b>ચે <b class="c3">વે</b>દ <b class="c4">મ</b>નથી</div></div>
+<div class="center" style="top:960px"><div class="row4">
+<div class="mini lft" style="animation-delay:5.00s"><b class="c1">ગી</b>ર</div><div class="mini lft" style="animation-delay:5.40s"><b class="c2">વાં</b>સદા</div>
+<div class="mini lft" style="animation-delay:5.80s"><b class="c3">વે</b>ળાવદર</div><div class="mini lft" style="animation-delay:6.20s"><b class="c4">મ</b>રીન</div></div></div></div>
+<div class="sc" style="animation:win 16.80s 7.60s both linear"><svg class="map" viewBox="-20 -20 680.0 552.0" style="width:680.0px;height:552.0px"><path d="M157.8,218.7 L157.8,218.6 L168.3,207.8 L229.4,196.6 L206.6,239.4 L159.8,250.3 L109.5,273.9 L103.1,263.3 L79.2,266.7 L97.3,295.3 L223.0,422.0 L265.6,445.1 L291.7,442.7 L292.1,443.1 L339.0,426.7 L405.4,390.1 L425.1,340.9 L407.8,304.0 L445.3,265.6 L458.8,305.9 L449.7,338.7 L490.2,337.4 L465.3,353.9 L457.2,383.7 L457.5,384.2 L457.6,384.3 L457.9,384.7 L458.0,384.8 L458.0,384.9 L457.9,385.1 L492.0,439.6 L483.1,473.5 L479.3,484.5 L470.7,510.5 L493.8,502.1 L519.5,512.0 L540.7,503.4 L541.3,478.0 L544.8,445.6 L548.9,452.5 L558.8,454.1 L585.8,448.2 L591.6,417.9 L561.6,400.6 L595.2,369.9 L634.0,358.1 L585.6,358.3 L581.5,320.1 L615.9,307.4 L616.1,306.6 L615.8,303.3 L611.3,302.3 L611.0,302.3 L618.2,291.3 L614.1,286.2 L614.4,285.8 L609.4,261.8 L621.9,261.3 L619.6,251.4 L618.4,253.2 L618.4,253.5 L614.4,253.2 L609.5,246.8 L614.0,243.5 L625.9,233.3 L640.0,231.3 L637.7,197.3 L633.8,183.9 L614.6,160.8 L562.4,140.4 L565.4,121.2 L534.0,102.2 L540.5,80.5 L504.7,57.2 L507.2,23.5 L488.2,41.1 L424.5,17.6 L403.4,0.0 L379.3,10.9 L301.2,1.7 L303.7,33.9 L271.2,54.2 L247.3,31.7 L199.5,45.9 L190.8,59.7 L146.3,46.2 L70.3,54.9 L59.5,82.1 L20.5,82.3 L0.0,123.2 L49.3,101.5 L25.6,140.7 L49.0,172.4 L105.9,207.0 L157.8,218.7Z M157.8,218.7 L157.8,218.6 L157.8,218.7Z M457.9,384.9 L458.0,384.8 L457.9,384.7 L457.6,384.3 L457.5,384.2 L457.2,383.7 L457.9,384.9Z M457.9,385.1 L458.0,384.9 L457.9,384.9 L457.9,385.1Z " fill="rgba(255,255,255,.10)" stroke="#e3b04b" stroke-width="3.5" stroke-linejoin="round"/><g class="pin" style="animation:pinin .5s 7.90s both"><circle cx="272.8" cy="399.4" r="15" fill="#ffb547" stroke="#fff" stroke-width="4"/><circle class="pulse" cx="272.8" cy="399.4" r="15" fill="none" stroke="#ffb547" stroke-width="4" style="animation:pulse 1.4s 7.90s infinite"/></g><g class="pin" style="animation:pinin .5s 12.10s both"><circle cx="544.1" cy="441.8" r="15" fill="#6ee07a" stroke="#fff" stroke-width="4"/><circle class="pulse" cx="544.1" cy="441.8" r="15" fill="none" stroke="#6ee07a" stroke-width="4" style="animation:pulse 1.4s 12.10s infinite"/></g><g class="pin" style="animation:pinin .5s 16.30s both"><circle cx="399.7" cy="296.6" r="15" fill="#f2d36b" stroke="#fff" stroke-width="4"/><circle class="pulse" cx="399.7" cy="296.6" r="15" fill="none" stroke="#f2d36b" stroke-width="4" style="animation:pulse 1.4s 16.30s infinite"/></g><g class="pin" style="animation:pinin .5s 20.50s both"><circle cx="183.0" cy="240.8" r="15" fill="#5fd3ff" stroke="#fff" stroke-width="4"/><circle class="pulse" cx="183.0" cy="240.8" r="15" fill="none" stroke="#5fd3ff" stroke-width="4" style="animation:pulse 1.4s 20.50s infinite"/></g></svg></div>
+<div class="sc" style="animation:win 4.20s 7.60s both linear"><div class="pcard pop" style="animation-delay:7.80s;border-color:#ffb547">
+<div class="sy" style="background:#ffb547">ગી</div><div class="pe">🦁</div>
+<div class="pn">ગીર <span>રાષ્ટ્રીય ઉદ્યાન</span></div><div class="pd">📍 જિલ્લો: <b style="color:#ffb547">જૂનાગઢ</b></div><div class="pi up" style="animation-delay:8.50s">એશિયાઈ સિંહનું એકમાત્ર કુદરતી ઘર</div>
+
+</div></div>
+<div class="sc" style="animation:win 4.20s 11.80s both linear"><div class="pcard pop" style="animation-delay:12.00s;border-color:#6ee07a">
+<div class="sy" style="background:#6ee07a">વાં</div><div class="pe">🌳</div>
+<div class="pn">વાંસદા <span>રાષ્ટ્રીય ઉદ્યાન</span></div><div class="pd">📍 જિલ્લો: <b style="color:#6ee07a">નવસારી</b></div><div class="pi up" style="animation-delay:12.70s">દક્ષિણ ગુજરાતનું ઘટાદાર જંગલ, દીપડો</div>
+
+</div></div>
+<div class="sc" style="animation:win 4.20s 16.00s both linear"><div class="pcard pop" style="animation-delay:16.20s;border-color:#f2d36b">
+<div class="sy" style="background:#f2d36b">વે</div><div class="pe">🦌</div>
+<div class="pn">વેળાવદર <span>રાષ્ટ્રીય ઉદ્યાન</span></div><div class="pd">📍 જિલ્લો: <b style="color:#f2d36b">ભાવનગર</b></div><div class="pi up" style="animation-delay:16.90s">કાળિયાર (Blackbuck) માટે જાણીતું</div>
+
+</div></div>
+<div class="sc" style="animation:win 4.20s 20.20s both linear"><div class="pcard pop" style="animation-delay:20.40s;border-color:#5fd3ff">
+<div class="sy" style="background:#5fd3ff">મ</div><div class="pe">🪸</div>
+<div class="pn">મરીન <span>રાષ્ટ્રીય ઉદ્યાન</span></div><div class="pd">📍 જિલ્લો: <b style="color:#5fd3ff">જામનગર</b></div><div class="pi up" style="animation-delay:21.10s">કચ્છનો અખાત: પરવાળા, ડૉલ્ફિન, ડુગોંગ</div>
+<div class="badge pop" style="animation-delay:21.80s">⭐ દેશનો પહેલો દરિયાઈ રાષ્ટ્રીય ઉદ્યાન</div>
+</div></div>
+<div class="sc" style="animation:win 3.60s 24.40s both linear"><div class="center" style="top:380px"><span class="tag pop" style="animation-delay:24.50s">❓ PYQ શૈલી પ્રશ્ન</span></div>
+<div class="center" style="top:520px"><h2 class="up" style="animation-delay:24.70s">કાળિયાર માટે જાણીતો<br>રાષ્ટ્રીય ઉદ્યાન કયો?</h2></div>
+<div class="opts">
+<div class="op lft" style="animation-delay:25.10s">A ગીર</div><div class="op lft" style="animation-delay:25.30s">B વાંસદા</div>
+<div class="op lft ok" style="animation-delay:25.50s"><span>C વેળાવદર</span></div><div class="op lft" style="animation-delay:25.70s">D મરીન</div></div>
+<div class="timer" style="animation:tm 3s 26.00s both"><span data-c="3,0,26.00,3,1">3</span></div></div>
+<div class="sc" style="animation:win 3.50s 28.00s both linear"><div class="ring" style="top:820px"></div><div class="center" style="top:420px"><h2 class="up" style="animation-delay:28.10s">ફરી બોલો:<br><span class="y">ગીતા વાંચે વેદ મનથી</span> ✅</h2></div>
+<div class="center" style="top:820px"><div class="fol pop" style="animation-delay:28.60s">Save કરો 📌 અને મિત્રને મોકલો</div>
+<div class="up" style="animation-delay:29.10s;margin-top:50px;font-size:58px;font-weight:800">Follow કરો 👉 <span class="y">@lakshya_gujarat</span></div></div></div>
+<div class="cap" style="animation:capw 3.30s 0.15s both linear">પોલીસ અને વનરક્ષક પરીક્ષામાં <span>વારંવાર પૂછાય</span></div>
+<div class="cap" style="animation:capw 3.70s 3.75s both linear">4 નામ, <span>1 વાક્ય</span></div>
+<div class="cap" style="animation:capw 3.90s 7.75s both linear">ગીર: <span>એશિયાઈ સિંહ</span></div>
+<div class="cap" style="animation:capw 3.90s 11.95s both linear">વાંસદા: <span>નવસારી</span> જિલ્લો</div>
+<div class="cap" style="animation:capw 3.90s 16.15s both linear">વેળાવદર: <span>કાળિયાર</span></div>
+<div class="cap" style="animation:capw 3.90s 20.35s both linear">મરીન: <span>જામનગર</span>, કચ્છનો અખાત</div>
+<div class="cap" style="animation:capw 3.30s 24.55s both linear">3 સેકન્ડમાં <span>જવાબ</span> આપો</div>
+<div class="cap" style="animation:capw 3.20s 28.15s both linear">વધુ ટ્રીક માટે <span>ફોલો</span> કરો</div>
+<script>function ease(x){return 1-Math.pow(1-Math.min(Math.max(x,0),1),3)}
+window.render=function(t){document.querySelectorAll('[data-c]').forEach(el=>{const [a,b,s,d,lin]=el.dataset.c.split(',').map(Number);let f=Math.min(Math.max((t-s)/d,0),1);el.textContent=lin?Math.ceil(a-(a-b)*f)||'✓':Math.round(a+(b-a)*ease(f))});
+const q=29.00;document.querySelectorAll('.op.ok').forEach(e=>e.classList.toggle('show',t>=q));}</script></body></html>
