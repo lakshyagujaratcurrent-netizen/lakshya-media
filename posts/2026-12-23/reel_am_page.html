@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:AG;src:url('file:///home/claude/lg/fonts/AnekGujarati.ttf');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:AG;color:#f4f1e8;background:#1c3a2c;position:relative}
+.bg{position:absolute;inset:-60px;background:radial-gradient(ellipse at 50% 40%,#2c5a43,transparent 70%),linear-gradient(180deg,#22483a,#142a20);animation:drift 40s linear both}
+.tex{position:absolute;inset:0;opacity:.18;background-image:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.5px);background-size:23px 29px,37px 41px;background-position:0 0,11px 17px}
+.frame{position:absolute;inset:22px;border:26px solid #7a4e2a;border-radius:18px;box-shadow:inset 0 0 0 6px #5b3519,inset 0 0 80px rgba(0,0,0,.5)}
+.chalk1{position:absolute;left:70px;bottom:70px;font-size:70px;opacity:.5;transform:rotate(-20deg)}.chalk2{position:absolute;right:80px;bottom:70px;font-size:66px;opacity:.5}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.12)}}
+.prog{position:absolute;top:48px;left:48px;height:12px;background:#ffe27a;box-shadow:0 0 18px #ffe27a;max-width:984px}
+@keyframes prog{from{width:0}to{width:984px}}
+.logo{position:absolute;top:150px;right:80px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:30px;letter-spacing:1px}
+.logo img{width:78px;height:78px;border-radius:50%;background:#fff;padding:3px}
+.ser{position:absolute;top:168px;left:80px;font-size:36px;font-weight:700;border:3px dashed #ffe27a;border-radius:40px;padding:6px 24px;color:#ffe27a}.ser b{color:#fff}
+.sc{position:absolute;inset:0;opacity:0}
+@keyframes win{0%{opacity:0;transform:scale(1.04)}4%{opacity:1;transform:none}96%{opacity:1;transform:none}100%{opacity:0;transform:scale(.97)}}
+.pop{opacity:0;animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}@keyframes pop{from{opacity:0;transform:scale(.6) translateY(30px)}to{opacity:1;transform:none}}
+.up{opacity:0;animation:up .6s ease-out both}@keyframes up{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.lft{opacity:0;animation:lft .55s ease-out both}@keyframes lft{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:none}}
+.center{position:absolute;left:80px;right:80px;text-align:center}
+.tag{display:inline-block;background:#ffe27a;color:#1c3a2c;font-weight:800;font-size:46px;padding:10px 36px;border-radius:14px;transform:rotate(-2deg)}
+h1{font-size:170px;font-weight:900;line-height:1.05;text-shadow:3px 3px 0 rgba(255,255,255,.15)}
+h2{font-size:76px;font-weight:900;line-height:1.25}
+.y{color:#ffe27a}.r{color:#ff8a80}.g{color:#9cf0a8}
+.xv{display:inline-block;font-size:64px;font-weight:900;border:4px dashed rgba(255,255,255,.6);border-radius:30px;padding:20px 40px}.vsx{opacity:.7;margin:0 18px}
+.num{display:inline-block;font-size:48px;font-weight:800;color:#ffe27a;border-bottom:6px solid #ffe27a;padding:0 10px}
+.myth{position:absolute;left:100px;right:100px;top:540px;background:rgba(255,120,110,.12);border:5px dashed #ff8a80;border-radius:30px;padding:30px 36px;text-align:center}
+.myth .lb{font-size:44px;font-weight:800;color:#ff8a80}.myth .tx{font-size:66px;font-weight:800;line-height:1.25;margin-top:10px}
+.strike{position:absolute;left:30px;top:58%;height:10px;background:#ff5a4f;border-radius:6px;width:0;transform:rotate(-4deg);box-shadow:0 0 10px rgba(255,90,79,.7)}
+@keyframes strike{from{width:0}to{width:calc(100% - 60px)}}
+.truth{position:absolute;left:80px;right:80px;top:900px;background:#f4f1e8;color:#173326;border-radius:34px;padding:34px 36px 40px;text-align:center;border-bottom:16px solid #4caf6a;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.truth .em{font-size:90px;line-height:1}.truth .lb{font-size:46px;font-weight:900;color:#2e8b4c;margin-top:6px}.truth .tx{font-size:62px;font-weight:700;line-height:1.3;margin-top:8px}.truth b{color:#b33a1e;font-weight:900}
+.fol{display:inline-block;background:#ffe27a;color:#1c3a2c;border-radius:30px;padding:34px 50px;font-size:64px;font-weight:900;line-height:1.25}
+.cap{position:absolute;left:80px;right:80px;top:1580px;text-align:center;font-size:56px;font-weight:800;line-height:1.3;text-shadow:0 4px 18px rgba(0,0,0,.7);opacity:0}.cap span{color:#ffe27a}
+@keyframes capw{0%{opacity:0;transform:translateY(20px)}6%{opacity:1;transform:none}94%{opacity:1}100%{opacity:0}}
+.stamp{position:absolute;right:-20px;top:-40px;font-size:54px;font-weight:900;color:#ff5a4f;border:6px solid #ff5a4f;border-radius:16px;padding:0 22px;background:#1c3a2c;opacity:0}
+@keyframes stamp{from{opacity:0;transform:scale(2.2) rotate(-14deg)}to{opacity:1;transform:rotate(-14deg)}}
+.truth .tx{font-size:58px}</style></head><body>
+<div class="bg"></div><div class="tex"></div><div class="frame"></div>
+<div class="prog" style="animation:prog 31.0s linear both"></div>
+<div class="logo"><img src="file:///home/claude/lg/logo.png">LAKSHYA GUJARAT</div>
+<div class="ser">LRD • <b>પોલીસ કોન્સ્ટેબલ</b></div>
+<div class="chalk1">📏</div><div class="chalk2">✏️</div>
+<div class="sc" style="animation:win 3.6s 0s both linear">
+<div class="center" style="top:430px"><span class="tag pop" style="animation-delay:.1s">🚓 LRD લેખિત પરીક્ષા</span></div>
+<div class="center" style="top:580px"><h1 class="up" style="animation-delay:.3s"><span class="y" data-c="0,5,.5,1">0</span> ખોટી<br>માન્યતા</h1></div>
+<div class="center" style="top:1040px"><div class="xv pop" style="animation-delay:1.3s"><span class="r">❌ માન્યતા</span> <span class="vsx">vs</span> <span class="g">✅ સત્ય</span></div></div>
+<div class="center up" style="top:1240px;animation-delay:1.9s;font-size:56px;font-weight:800">તમે પણ આમાંથી કઈ માનો છો? 🤔</div></div>
+<div class="sc" style="animation:win 4.6s 3.60s both linear">
+<div class="center" style="top:400px"><span class="num pop" style="animation-delay:3.70s">માન્યતા 1/5</span></div>
+<div class="myth lft" style="animation-delay:3.95s"><div class="lb">❌ ખોટી માન્યતા</div><div class="tx">"LRD નું પેપર 100 ગુણનું હોય"</div><div class="stamp" style="animation:stamp .4s 5.20s cubic-bezier(.2,1.6,.4,1) both">ખોટું</div></div>
+<div class="truth pop" style="animation-delay:5.60s"><div class="em">📄</div><div class="lb">✅ સત્ય</div><div class="tx"><b>200 ગુણ</b>, 200 પ્રશ્ન (MCQ)<br>સમય <b>3 કલાક</b></div></div></div>
+<div class="sc" style="animation:win 4.6s 8.20s both linear">
+<div class="center" style="top:400px"><span class="num pop" style="animation-delay:8.30s">માન્યતા 2/5</span></div>
+<div class="myth lft" style="animation-delay:8.55s"><div class="lb">❌ ખોટી માન્યતા</div><div class="tx">"કુલ 40% આવે એટલે પાસ"</div><div class="stamp" style="animation:stamp .4s 9.80s cubic-bezier(.2,1.6,.4,1) both">ખોટું</div></div>
+<div class="truth pop" style="animation-delay:10.20s"><div class="em">⚖️</div><div class="lb">✅ સત્ય</div><div class="tx">ભાગ A અને ભાગ B, <b>બંનેમાં અલગ 40%</b> ફરજિયાત</div></div></div>
+<div class="sc" style="animation:win 4.6s 12.80s both linear">
+<div class="center" style="top:400px"><span class="num pop" style="animation-delay:12.90s">માન્યતા 3/5</span></div>
+<div class="myth lft" style="animation-delay:13.15s"><div class="lb">❌ ખોટી માન્યતા</div><div class="tx">"ખોટા જવાબમાં કંઈ કપાતું નથી"</div><div class="stamp" style="animation:stamp .4s 14.40s cubic-bezier(.2,1.6,.4,1) both">ખોટું</div></div>
+<div class="truth pop" style="animation-delay:14.80s"><div class="em">✂️</div><div class="lb">✅ સત્ય</div><div class="tx">દરેક ખોટા જવાબે <b>0.25 ગુણ</b> કપાય</div></div></div>
+<div class="sc" style="animation:win 4.6s 17.40s both linear">
+<div class="center" style="top:400px"><span class="num pop" style="animation-delay:17.50s">માન્યતા 4/5</span></div>
+<div class="myth lft" style="animation-delay:17.75s"><div class="lb">❌ ખોટી માન્યતા</div><div class="tx">"ન આવડે તો ગમે તે ટીક કરી દો"</div><div class="stamp" style="animation:stamp .4s 19.00s cubic-bezier(.2,1.6,.4,1) both">ખોટું</div></div>
+<div class="truth pop" style="animation-delay:19.40s"><div class="em">🅴</div><div class="lb">✅ સત્ય</div><div class="tx"><b>Option E</b> (Not Attempted) ભરો<br>તેમાં કોઈ કપાત નહીં</div></div></div>
+<div class="sc" style="animation:win 4.6s 22.00s both linear">
+<div class="center" style="top:400px"><span class="num pop" style="animation-delay:22.10s">માન્યતા 5/5</span></div>
+<div class="myth lft" style="animation-delay:22.35s"><div class="lb">❌ ખોટી માન્યતા</div><div class="tx">"GK જ વાંચો, ગણિત છોડી દો"</div><div class="stamp" style="animation:stamp .4s 23.60s cubic-bezier(.2,1.6,.4,1) both">ખોટું</div></div>
+<div class="truth pop" style="animation-delay:24.00s"><div class="em">🧮</div><div class="lb">✅ સત્ય</div><div class="tx">ભાગ A = <b>80 ગુણ</b><br>રીઝનિંગ 30 • ગણિત 30 • ગુજરાતી 20</div></div></div>
+<div class="sc" style="animation:win 4.4s 26.60s both linear">
+<div class="center" style="top:420px"><h2 class="up" style="animation-delay:26.70s">યાદ રાખો: <span class="y">200 • 3 • 40% • 0.25 • E</span></h2></div>
+<div class="center" style="top:740px"><div class="fol pop" style="animation-delay:27.30s">Save કરો 📌 અને<br>LRD વાળા મિત્રને મોકલો</div>
+<div class="up" style="animation-delay:27.90s;margin-top:60px;font-size:60px;font-weight:800">Follow કરો 👉 <span class="y">@lakshya_gujarat</span></div>
+<div class="up" style="animation-delay:28.40s;margin-top:40px;font-size:46px;font-weight:700">❓ ભાગ B કેટલા ગુણનો? કોમેન્ટમાં લખો</div></div></div>
+<div class="cap" style="animation:capw 3.30s 0.15s both linear">LRD પરીક્ષાની <span>5 ખોટી માન્યતા</span></div>
+<div class="cap" style="animation:capw 4.30s 3.75s both linear">પેપર <span>200 ગુણ</span>નું, 3 કલાક</div>
+<div class="cap" style="animation:capw 4.30s 8.35s both linear"><span>બંને ભાગમાં</span> 40% જોઈએ</div>
+<div class="cap" style="animation:capw 4.30s 12.95s both linear">ખોટા જવાબે <span>0.25</span> કપાય</div>
+<div class="cap" style="animation:capw 4.30s 17.55s both linear">ન આવડે તો <span>Option E</span></div>
+<div class="cap" style="animation:capw 4.30s 22.15s both linear">ગણિત-રીઝનિંગ <span>છોડશો નહીં</span></div>
+<div class="cap" style="animation:capw 4.10s 26.75s both linear"><span>Save</span> કરો, મિત્રને મોકલો</div>
+<script>function ease(x){return 1-Math.pow(1-Math.min(Math.max(x,0),1),3)}
+window.render=function(t){document.querySelectorAll('[data-c]').forEach(el=>{const [a,b,s,d]=el.dataset.c.split(',').map(Number);el.textContent=Math.round(a+(b-a)*ease((t-s)/d))})}</script></body></html>
