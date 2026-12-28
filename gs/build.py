@@ -18,7 +18,9 @@ THEMES=[
  dict(name='ચારકોલ-લાલ',c1='#3a3a3a',c2='#1c1c1c',c3='#0d0d0d',ray='rgba(255,255,255,.05)',acc='#ffd84d',accd='#7a0000',acc2='#e63946',ink='#111',soft='#f1f1f1',soft2='#b9b9b9',tile='#262626',line='#4a4a4a',line2='#e2e2e2',paper='#f4f4f2',dark='#151515',hot='#c1121f',glow='rgba(230,57,70,.4)'),
 ]
 T=THEMES[TH%len(THEMES)]
-ROOT=':root{'+''.join(f'--{k}:{v};' for k,v in T.items() if k!='name')+'}'
+FF=next((p for p in ['/home/claude/lg/fonts/AnekGujarati.ttf',os.path.expanduser('~/.fonts/AnekGujarati-Bold.ttf')] if os.path.exists(p)),None)
+FONTCSS=("@font-face{font-family:'Anek Gujarati';src:url('file://"+FF+"');font-weight:100 900}") if FF and FF.startswith('/home/claude/lg') else ''
+ROOT=FONTCSS+':root{'+''.join(f'--{k}:{v};' for k,v in T.items() if k!='name')+'}'
 def vis(k):
     p=PH+k+'.jpg'
     if os.path.exists(p):
