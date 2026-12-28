@@ -99,7 +99,7 @@ def cover():
     return f'''<div class="pg cv"><div class="rays"></div><img class="logo" src="{LOGO}">
 <h1>દૈનિક કરંટ અફેર્સ</h1><div class="sub">ગુજરાત • રાષ્ટ્રીય • કાયદો • રમતગમત</div><div class="dp">{DATE} • {DAY}</div>
 <div class="grid">{''.join(tile(i,n) for i,n in enumerate(N))}</div>
-<div class="more">અંદર: <b>૯ મુદ્દા</b> + <b>ઇતિહાસમાં આજે</b> + <b>ક્વિઝ</b> &nbsp;👉 સ્વાઇપ કરો</div><div class="cr">ફોટા: commons.wikimedia.org</div>{FOOT}</div>'''
+<div class="more"><b>૯ સમાચાર</b> &nbsp;|&nbsp; <b>આજની તારીખે ઇતિહાસ</b> &nbsp;|&nbsp; છેલ્લે <b>૯ પ્રશ્નની ટેસ્ટ</b></div><div class="cr">ફોટા: commons.wikimedia.org</div>{FOOT}</div>'''
 def hd(p,T=7): return f'<div class="hd"><img src="{LOGO}"><div class="t">દૈનિક કરંટ અફેર્સ<small>{DATE}</small></div><div class="pn">{"૧૨૩૪૫૬૭૮૯"[p-1]}/{"૧૨૩૪૫૬૭૮૯"[T-1]}</div></div>'
 def card(i,n,r):
     lis=''.join(f'<li>{x}</li>' for x in n['b'])
@@ -109,11 +109,11 @@ def inner(p,items,extra=''):
     return f'<div class="pg in">{hd(p)}<div class="cards">{"".join(card(i,N[i],k%2==1) for k,i in enumerate(items))}{extra}</div><div class="cr">ફોટા: commons.wikimedia.org</div>{FOOT}</div>'
 def hist():
     rows=''.join(f'<div class="row"><div class="yr">{y}</div><div class="ev">{e}</div></div>' for y,e in TODAY)
-    return f'<div class="hist r"><div class="pic">{ART["cal"]}</div><div class="tx"><h2>ઇતિહાસમાં આજે</h2>{rows}</div></div>'
+    return f'<div class="hist r"><div class="pic">{ART["cal"]}</div><div class="tx"><h2>આજની તારીખે ઇતિહાસમાં</h2>{rows}</div></div>'
 def quiz(p):
     qs=''.join(f'<div class="q"><i>{"૧૨૩૪૫૬૭૮૯"[k]}</i><div>{q}</div></div>' for k,(q,a) in enumerate(Q))
     an=' &nbsp;•&nbsp; '.join(f'<b>{"૧૨૩૪૫૬૭૮૯"[k]}.</b> {a}' for k,(q,a) in enumerate(Q))
-    return f'<div class="pg in qz">{hd(p)}<div class="box"><h2>🧠 આજની ક્વિઝ: તમને કેટલા આવડ્યા?</h2>{qs}</div><div class="ans"><b>✅ જવાબ:</b> {an}</div>{FOOT}</div>'
+    return f'<div class="pg in qz">{hd(p)}<div class="box"><h2>✍️ આજના સમાચાર પરથી ૯ પ્રશ્ન</h2>{qs}</div><div class="ans"><b>જવાબ:</b> {an}</div>{FOOT}</div>'
 html=f'<html><head><meta charset="utf-8"><style>{ROOT}{CSS}</style></head><body>'+cover()+inner(2,[0,1])+inner(3,[2,3])+inner(4,[4,5])+inner(5,[6,7])+inner(6,[8],hist())+quiz(7)+'</body></html>'
 html=html.translate(str.maketrans('૦૧૨૩૪૫૬૭૮૯','0123456789'))
 open(OUT+'/ca.html','w').write(html)
