@@ -71,3 +71,20 @@ ART['cal']=S('''<rect x="70" y="70" width="260" height="270" rx="22" fill="#fff"
 <rect x="120" y="45" width="16" height="55" rx="8" fill="#5c0d0d"/><rect x="264" y="45" width="16" height="55" rx="8" fill="#5c0d0d"/>
 <text x="200" y="130" text-anchor="middle" font-family="Anek Gujarati" font-weight="700" font-size="40" fill="#fff">ડિસેમ્બર</text>
 <text x="200" y="300" text-anchor="middle" font-family="Anek Gujarati" font-weight="800" font-size="140" fill="#7a1010">૨૮</text>''','#ffe7a8','#fff5d6')
+def _board():
+    o=''
+    for r in range(4):
+        for c in range(8):
+            if (r+c)%2: o+=f'<rect x="{40+c*40}" y="{240+r*40}" width="40" height="40" fill="#6b3f1d"/>'
+            else: o+=f'<rect x="{40+c*40}" y="{240+r*40}" width="40" height="40" fill="#f0d9b5"/>'
+    return o
+_K='<g transform="translate({x},{y})" fill="{f}" stroke="{s}" stroke-width="3"><rect x="-6" y="-120" width="12" height="36" rx="3"/><rect x="-18" y="-108" width="36" height="12" rx="3"/><path d="M-28 -80 Q0 -100 28 -80 L20 -20 L-20 -20 Z"/><rect x="-34" y="-22" width="68" height="14" rx="5"/><rect x="-40" y="-8" width="80" height="16" rx="6"/></g>'
+_P='<g transform="translate({x},{y})" fill="{f}" stroke="{s}" stroke-width="3"><circle cx="0" cy="-62" r="16"/><path d="M-14 -48 L14 -48 L22 -18 L-22 -18 Z"/><rect x="-30" y="-20" width="60" height="12" rx="5"/><rect x="-34" y="-8" width="68" height="14" rx="6"/></g>'
+ART['chess']=S(_board()+'<rect x="40" y="240" width="320" height="160" fill="none" stroke="#3b220e" stroke-width="6"/>'
+ +_K.format(x=150,y=280,f='#f7f1e3',s='#3b220e')+_K.format(x=260,y=260,f='#1d1d1d',s='#d9b36a')+_P.format(x=330,y=300,f='#f7f1e3',s='#3b220e')+_P.format(x=80,y=320,f='#1d1d1d',s='#d9b36a'),'#2a3f5f','#1b2b44')
+ART['factory']=S('''<rect x="60" y="120" width="34" height="140" fill="#5b5f66"/><rect x="120" y="90" width="34" height="170" fill="#4a4e55"/>
+<circle cx="80" cy="100" r="18" fill="#d9dde3" opacity=".8"/><circle cx="100" cy="78" r="14" fill="#d9dde3" opacity=".6"/><circle cx="140" cy="70" r="18" fill="#d9dde3" opacity=".8"/><circle cx="162" cy="48" r="13" fill="#d9dde3" opacity=".6"/>
+<path d="M40 380 L40 250 L130 200 L130 250 L220 200 L220 250 L310 200 L310 250 L360 250 L360 380 Z" fill="#7a2e1f"/>
+<rect x="70" y="290" width="40" height="30" fill="#ffd36b"/><rect x="150" y="290" width="40" height="30" fill="#ffd36b"/><rect x="230" y="290" width="40" height="30" fill="#ffd36b"/><rect x="300" y="290" width="40" height="30" fill="#ffd36b"/>
+<rect x="175" y="335" width="50" height="45" fill="#3a1610"/>
+<path d="M300 90 l12 -4 4 -12 12 0 4 12 12 4 -6 11 6 11 -12 4 -4 12 -12 0 -4 -12 -12 -4 6 -11 z" fill="#e8a33d"/><circle cx="322" cy="101" r="9" fill="#2a3f5f"/>''','#2a3f5f','#9fb3c8')
