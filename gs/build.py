@@ -7,6 +7,7 @@ DATE,DAY,N,TODAY,Q=_c.DATE,_c.DAY,_c.N,_c.TODAY,_c.Q
 TH=int(sys.argv[2]) if len(sys.argv)>2 else 0
 PH=(sys.argv[3] if len(sys.argv)>3 else HERE+'/photos').rstrip('/')+'/'
 OUT=(sys.argv[4] if len(sys.argv)>4 else HERE+'/out').rstrip('/')
+LY=(int(sys.argv[5]) if len(sys.argv)>5 else TH)%7  # layout 0-6: ફોટા/કાર્ડની ગોઠવણી
 os.makedirs(OUT,exist_ok=True)
 THEMES=[
  dict(name='કાળો-સોનેરી',c1='#3a2208',c2='#120c06',c3='#070504',ray='rgba(255,190,60,.07)',acc='#ffc94a',accd='#8a3a05',acc2='#f08a1c',ink='#1a0d02',soft='#ffe2a6',soft2='#c9b48a',tile='#1c140c',line='#4a3416',line2='#ead9b8',paper='#f7f0e2',dark='#0d0a07',hot='#b3410f',glow='rgba(255,140,30,.4)'),
@@ -93,8 +94,102 @@ img.ph{width:100%;height:100%;object-fit:cover;display:block}
 .ans{position:absolute;left:40px;right:40px;bottom:92px;background:var(--dark);border-radius:22px;padding:18px 28px 12px;color:var(--soft);font-size:26px;line-height:1.5}
 .ans b{color:var(--acc)}
 '''
+# ---- દરરોજ અલગ ગોઠવણી (layout 0-6) ----
+LNAME=['ક્લાસિક બાજુમાં ફોટો','ઉપર ફોટો પટ્ટી','પોલરોઇડ ફોટો','ફોટા પર લખાણ','ગોળ ફોટો','ત્રાંસો કટ','ફ્રેમ અને ષટ્કોણ']
+BASE2='''.tile .v{height:140px;overflow:hidden}.tile .v img.ph,.tile .v svg{height:100%}
+.pic .v{width:100%;height:100%;overflow:hidden}.pic .v svg,.pic .v img.ph{width:100%;height:100%}
+.tx{overflow:hidden}.qs{display:flex;flex-direction:column;justify-content:space-between;flex:1}
+'''
+LCSS=[
+# 0 ક્લાસિક
+'',
+# 1 ઉપર ફોટો પટ્ટી
+'''.L1 .rays{background:radial-gradient(var(--ray) 3px,transparent 4px) 0 0/34px 34px;border-radius:0}
+.L1 .card,.L1 .card.r{flex-direction:column;border-top:8px solid var(--acc2)}
+.L1 .card .pic{width:100%;height:200px}.L1 .card .pic .nb,.L1 .card.r .pic .nb{top:14px;bottom:auto;left:20px;right:auto;width:64px;height:64px;font-size:34px}
+.L1 .tx{padding:16px 30px 18px}
+.L1 .tile{background:transparent;border:0;height:205px;text-align:center}
+.L1 .tile .v{width:142px;height:142px;border-radius:50%;margin:0 auto;border:5px solid var(--acc);box-shadow:0 0 22px var(--glow)}
+.L1 .tile .nn{left:34px}.L1 .tile .ct{display:none}.L1 .tile .lb{height:58px}
+''',
+# 2 પોલરોઇડ
+'''.L2 .rays{background:repeating-linear-gradient(45deg,var(--ray) 0 18px,transparent 18px 46px);border-radius:0}
+.L2 .in{background:var(--paper) linear-gradient(var(--line2) 1px,transparent 1px) 0 0/100% 46px}
+.L2 .card{background:#fffdf8;border:3px dashed var(--line2);box-shadow:none}
+.L2 .card .pic{width:340px;margin:26px 0 26px 26px;background:#fff;padding:12px 12px 46px;box-shadow:0 8px 20px rgba(0,0,0,.28);transform:rotate(-3deg)}
+.L2 .card.r .pic{margin:26px 26px 26px 0;transform:rotate(3deg)}
+.L2 .card .pic:before{content:'';position:absolute;top:-14px;left:50%;width:120px;height:32px;margin-left:-60px;background:rgba(255,214,110,.8);transform:rotate(-4deg);z-index:2}
+.L2 .card .pic .nb{bottom:-6px;left:-6px;width:62px;height:62px;font-size:34px}.L2 .card.r .pic .nb{right:-6px;left:auto}
+.L2 .tile{background:#fff;border:0;border-radius:4px;padding:10px 10px 0;transform:rotate(-2.5deg);box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.L2 .tile:nth-child(even){transform:rotate(2.5deg)}.L2 .tile .v{height:128px}.L2 .tile .lb{color:#222}
+.L2 .tile .nn{top:18px;left:18px}.L2 .tile .ct{top:18px;right:18px}
+''',
+# 3 ફોટા પર લખાણ
+'''.L3 .rays{opacity:.5}
+.L3 .card{display:block;background:#111}.L3 .card .pic{position:absolute;inset:0;width:auto}
+.L3 .card .pic:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,6,4,.93) 0,rgba(8,6,4,.82) 58%,rgba(8,6,4,.25) 100%)}
+.L3 .card.r .pic:after{background:linear-gradient(270deg,rgba(8,6,4,.93) 0,rgba(8,6,4,.82) 58%,rgba(8,6,4,.25) 100%)}
+.L3 .tx{position:relative;z-index:1;height:100%;width:74%}.L3 .card.r .tx{margin-left:26%}
+.L3 .tx h2{color:#fff}.L3 .tx li{color:#ece6dc}.L3 .tx li b{color:var(--acc)}
+.L3 .st{background:rgba(255,255,255,.1);border:2px solid var(--acc)}
+.L3 .card .pic .nb{z-index:2;left:auto;right:18px;bottom:18px}.L3 .card.r .pic .nb{right:auto;left:18px}
+.L3 .grid{grid-auto-rows:150px}.L3 .tile{height:auto}.L3 .tile:first-child{grid-column:span 2;grid-row:span 2}
+.L3 .tile .v{position:absolute;inset:0;height:auto}
+.L3 .tile .lb{position:absolute;left:0;right:0;bottom:0;height:auto;padding:30px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.9));color:#fff}
+.L3 .tile:first-child .lb{font-size:36px}
+''',
+# 4 ગોળ ફોટો
+'''.L4 .rays{background:repeating-radial-gradient(circle,var(--ray) 0 14px,transparent 14px 40px)}
+.L4 .card{border-left:14px solid var(--acc2)}.L4 .card.r{border-left:0;border-right:14px solid var(--acc2)}
+.L4 .card .pic{width:330px;background:var(--dark);display:flex;align-items:center;justify-content:center}
+.L4 .card .pic .v{width:262px;height:262px;border-radius:50%;border:7px solid var(--acc);box-shadow:0 0 0 9px var(--acc2)}
+.L4 .card .pic .nb,.L4 .card.r .pic .nb{top:16px;left:16px;bottom:auto;right:auto;width:62px;height:62px;font-size:34px}
+.L4 .grid{grid-template-columns:1fr;gap:8px}
+.L4 .tile{height:66px;display:flex;align-items:center;border-radius:40px;padding:0 8px}
+.L4 .tile .nn{position:static;flex:none;margin-right:10px}
+.L4 .tile .v{width:96px;height:52px;border-radius:26px;flex:none}
+.L4 .tile .lb{flex:1;height:auto;justify-content:flex-start;padding-left:22px;font-size:29px}
+.L4 .tile .ct{position:static;order:5;font-size:19px;margin-right:8px}
+''',
+# 5 ત્રાંસો કટ
+'''.L5 .rays{background:repeating-conic-gradient(var(--ray) 0 20deg,transparent 20deg 40deg)}
+.L5 .card{border-radius:10px;border:3px solid var(--dark)}
+.L5 .card .pic{clip-path:polygon(0 0,100% 0,80% 100%,0 100%)}.L5 .card.r .pic{clip-path:polygon(20% 0,100% 0,100% 100%,0 100%)}
+.L5 .card .pic .nb{border-radius:12px}.L5 .chip{border-radius:4px}
+.L5 .tx h2{border-bottom:4px solid var(--acc2);padding-bottom:6px}
+.L5 .tile{border-radius:0;border:0;border-left:8px solid var(--acc2)}
+.L5 .tile .v{clip-path:polygon(0 0,100% 0,100% 78%,0 100%)}.L5 .tile .nn{border-radius:8px}
+''',
+# 6 ફ્રેમ અને ષટ્કોણ
+'''.L6 .rays{background:conic-gradient(from 0deg,var(--ray),transparent,var(--ray),transparent,var(--ray))}
+.L6 .in{background:radial-gradient(circle at 15% 8%,var(--soft) 0,var(--paper) 55%)}
+.L6 .card{border-radius:44px 10px 44px 10px;border:4px solid var(--acc2)}
+.L6 .card .pic{width:390px;padding:18px}.L6 .card .pic .v{border-radius:30px}
+.L6 .card .pic .nb{border-radius:18px;transform:rotate(-8deg);left:30px;bottom:30px}.L6 .card.r .pic .nb{right:30px}
+.L6 .tile{background:transparent;border:0;text-align:center}
+.L6 .tile .v{height:146px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.L6 .tile .lb{height:54px}.L6 .tile .nn{left:14px;top:0}.L6 .tile .ct{top:0;right:0}
+''']
+# ઇતિહાસ પાનાની 3 ગોઠવણી
+HCSS=['',
+'''.hist .pic{display:none}.hist .tx{padding:30px 40px}.hist .row{border-left:4px solid var(--acc);padding-left:24px;margin-left:10px;position:relative;margin-bottom:0;padding-bottom:16px}
+.hist .row:before{content:'';position:absolute;left:-13px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--acc2);border:3px solid var(--dark)}''',
+'''.hist{flex-direction:row-reverse}.hist .pic{width:260px;border-left:6px solid var(--acc)}.hist .row{background:rgba(255,255,255,.06);border-radius:12px;padding:8px 10px 2px;margin-bottom:10px}''']
+# ક્વિઝ પાનાની 3 ગોઠવણી
+QCSS=['',
+'''.qz .qs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;justify-content:stretch}
+.qz .q{flex-direction:column;gap:8px;border:2px solid var(--line2);border-radius:18px;padding:12px 14px;font-size:27px;overflow:hidden;background:var(--paper)}
+.qz .q:last-child{border:2px solid var(--line2)}''',
+'''.qz .qs{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.qz .q{font-size:28px;overflow:hidden;border-bottom:2px dashed var(--line2)}.qz .q:last-child{grid-column:span 2}''']
+# લખાણ ન સમાય તો અક્ષર આપોઆપ નાના
+FIT='''<script>
+function fit(el){for(let k=0;k<16&&el.scrollHeight>el.clientHeight+1;k++){el.querySelectorAll('h2,li,.st,.chip,.ev,.yr,.q>div').forEach(c=>{const f=parseFloat(getComputedStyle(c).fontSize);c.style.fontSize=(f*0.95)+'px'});}}
+document.querySelectorAll('.tx,.qz .q,.qz .box,.hist').forEach(fit);
+</script>'''
+
 def tile(i,n):
-    return f'<div class="tile"><div class="nn">{"૧૨૩૪૫૬૭૮૯"[i]}</div><div class="ct" style="background:{n["c"]}">{n["cat"].split(" ")[0]}</div>{vis(n["art"])}<div class="lb">{n["thumb"]}</div></div>'
+    return f'<div class="tile"><div class="nn">{"૧૨૩૪૫૬૭૮૯"[i]}</div><div class="ct" style="background:{n["c"]}">{n["cat"].split(" ")[0]}</div><div class="v">{vis(n["art"])}</div><div class="lb">{n["thumb"]}</div></div>'
 def cover():
     return f'''<div class="pg cv"><div class="rays"></div><img class="logo" src="{LOGO}">
 <h1>દૈનિક કરંટ અફેર્સ</h1><div class="sub">{" • ".join(dict.fromkeys(n["cat"].split(" ")[0] for n in N))}</div><div class="dp">{DATE} • {DAY}</div>
@@ -103,7 +198,7 @@ def cover():
 def hd(p,T=7): return f'<div class="hd"><img src="{LOGO}"><div class="t">દૈનિક કરંટ અફેર્સ<small>{DATE}</small></div><div class="pn">{"૧૨૩૪૫૬૭૮૯"[p-1]}/{"૧૨૩૪૫૬૭૮૯"[T-1]}</div></div>'
 def card(i,n,r):
     lis=''.join(f'<li>{x}</li>' for x in n['b'])
-    return f'''<div class="card{' r' if r else ''}"><div class="pic">{vis(n['art'])}<div class="nb">{"૧૨૩૪૫૬૭૮૯"[i]}</div></div>
+    return f'''<div class="card{' r' if r else ''}"><div class="pic"><div class="v">{vis(n['art'])}</div><div class="nb">{"૧૨૩૪૫૬૭૮૯"[i]}</div></div>
 <div class="tx"><div class="chip" style="background:{n['c']}">{n['cat']}</div><h2>{n['h']}</h2><ul>{lis}</ul><div class="st"><span>📌 સ્ટેટિક GK:</span> {n['s']}</div></div></div>'''
 def inner(p,items,extra=''):
     return f'<div class="pg in">{hd(p)}<div class="cards">{"".join(card(i,N[i],k%2==1) for k,i in enumerate(items))}{extra}</div><div class="cr">ફોટા: commons.wikimedia.org</div>{FOOT}</div>'
@@ -113,8 +208,9 @@ def hist():
 def quiz(p):
     qs=''.join(f'<div class="q"><i>{"૧૨૩૪૫૬૭૮૯"[k]}</i><div>{q}</div></div>' for k,(q,a) in enumerate(Q))
     an=' &nbsp;•&nbsp; '.join(f'<b>{"૧૨૩૪૫૬૭૮૯"[k]}.</b> {a}' for k,(q,a) in enumerate(Q))
-    return f'<div class="pg in qz">{hd(p)}<div class="box"><h2>✍️ આજના સમાચાર પરથી ૯ પ્રશ્ન</h2>{qs}</div><div class="ans"><b>જવાબ:</b> {an}</div>{FOOT}</div>'
-html=f'<html><head><meta charset="utf-8"><style>{ROOT}{CSS}</style></head><body>'+cover()+inner(2,[0,1])+inner(3,[2,3])+inner(4,[4,5])+inner(5,[6,7])+inner(6,[8],hist())+quiz(7)+'</body></html>'
+    return f'<div class="pg in qz">{hd(p)}<div class="box"><h2>✍️ આજના સમાચાર પરથી ૯ પ્રશ્ન</h2><div class="qs">{qs}</div></div><div class="ans"><b>જવાબ:</b> {an}</div>{FOOT}</div>'
+html=f'<html><head><meta charset="utf-8"><style>{ROOT}{CSS}{BASE2}{LCSS[LY]}{HCSS[LY%3]}{QCSS[(LY+1)%3]}</style></head><body class="L{LY}">'+cover()+inner(2,[0,1])+inner(3,[2,3])+inner(4,[4,5])+inner(5,[6,7])+inner(6,[8],hist())+quiz(7)+'</body></html>'
+html=html.replace('</body>',FIT+'</body>')
 html=html.translate(str.maketrans('૦૧૨૩૪૫૬૭૮૯','0123456789'))
 open(OUT+'/ca.html','w').write(html)
 from playwright.async_api import async_playwright
@@ -132,4 +228,4 @@ from PIL import Image
 ims=[Image.open(f'{OUT}/p{k}.png').convert('RGB') for k in range(1,8)]
 for k,im in enumerate(ims): im.save(f'{OUT}/p{k+1}.jpg',quality=92)
 ims[0].save(OUT+'/all.pdf',save_all=True,append_images=ims[1:],resolution=150)
-print('theme',T['name'])
+print('theme',T['name'],'| layout',LY,LNAME[LY])
