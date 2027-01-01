@@ -205,7 +205,7 @@ def inner(p,items,extra=''):
     return f'<div class="pg in">{hd(p)}<div class="cards">{"".join(card(i,N[i],k%2==1) for k,i in enumerate(items))}{extra}</div><div class="cr">ફોટા: commons.wikimedia.org</div>{FOOT}</div>'
 def hist():
     rows=''.join(f'<div class="row"><div class="yr">{y}</div><div class="ev">{e}</div></div>' for y,e in TODAY)
-    return f'<div class="hist r"><div class="pic">{ART["cal"].replace(">૨૮<",">"+DATE.split()[0]+"<")}</div><div class="tx"><h2>આજની તારીખે ઇતિહાસમાં</h2>{rows}</div></div>'
+    return f'<div class="hist r"><div class="pic">{ART["cal"].replace(">૨૮<",">"+DATE.split()[0]+"<").replace(">ડિસેમ્બર<",">"+DATE.split()[1]+"<")}</div><div class="tx"><h2>આજની તારીખે ઇતિહાસમાં</h2>{rows}</div></div>'
 def quiz(p):
     qs=''.join(f'<div class="q"><i>{"૧૨૩૪૫૬૭૮૯"[k]}</i><div>{q}</div></div>' for k,(q,a) in enumerate(Q))
     an=' &nbsp;•&nbsp; '.join(f'<b>{"૧૨૩૪૫૬૭૮૯"[k]}.</b> {a}' for k,(q,a) in enumerate(Q))

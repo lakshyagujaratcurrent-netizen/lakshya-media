@@ -88,3 +88,16 @@ ART['factory']=S('''<rect x="60" y="120" width="34" height="140" fill="#5b5f66"/
 <rect x="70" y="290" width="40" height="30" fill="#ffd36b"/><rect x="150" y="290" width="40" height="30" fill="#ffd36b"/><rect x="230" y="290" width="40" height="30" fill="#ffd36b"/><rect x="300" y="290" width="40" height="30" fill="#ffd36b"/>
 <rect x="175" y="335" width="50" height="45" fill="#3a1610"/>
 <path d="M300 90 l12 -4 4 -12 12 0 4 12 12 4 -6 11 6 11 -12 4 -4 12 -12 0 -4 -12 -12 -4 6 -11 z" fill="#e8a33d"/><circle cx="322" cy="101" r="9" fill="#2a3f5f"/>''','#2a3f5f','#9fb3c8')
+
+ART['bat']=ART['cricket'].replace('<text x="70" y="120" font-family="Anek Gujarati" font-weight="800" font-size="90" fill="#ffd36b">૩૧</text>','<path d="M90 60 l10 24 26 2 -20 17 7 25 -23 -14 -23 14 7 -25 -20 -17 26 -2z" fill="#ffd36b"/>')
+ART['court']=S('''<path d="M60 150 L200 80 L340 150 Z" fill="#f4efe6" stroke="#8a6d3b" stroke-width="5"/>
+<rect x="60" y="150" width="280" height="18" fill="#e6dcc8"/>
+<g fill="#f7f2e8" stroke="#a88a55" stroke-width="3">''' + ''.join(f'<rect x="{x}" y="172" width="26" height="140" rx="4"/>' for x in (80,130,187,244,294)) + '''</g>
+<rect x="45" y="312" width="310" height="20" fill="#e6dcc8"/><rect x="30" y="332" width="340" height="20" fill="#d6c9ad"/>
+<g transform="translate(200,118)" stroke="#8a6d3b" stroke-width="3"><path d="M-30 0 H30 M0 -14 V12" fill="none"/><path d="M-30 0 l-10 18 h20z M30 0 l-10 18 h20z" fill="#d9a441"/></g>''','#2f4a6b','#8aa2bd')
+ART['vote']=S('''<rect x="95" y="190" width="210" height="150" rx="10" fill="#1f4e8c"/><rect x="95" y="190" width="210" height="34" rx="8" fill="#163a6a"/>
+<rect x="160" y="200" width="80" height="10" rx="4" fill="#0b1f3a"/>
+<g transform="rotate(-8 200 150)"><rect x="150" y="90" width="100" height="120" rx="6" fill="#fff" stroke="#c9c9c9" stroke-width="3"/>
+<path d="M170 120 h60 M170 145 h60 M170 170 h40" stroke="#9aa5b1" stroke-width="6" stroke-linecap="round"/><path d="M214 170 l8 10 18 -22" stroke="#138808" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+<g fill="#fff" opacity=".9"><rect x="120" y="250" width="160" height="8" rx="4"/><rect x="120" y="272" width="120" height="8" rx="4"/></g>
+<circle cx="70" cy="90" r="26" fill="#ff9933"/><circle cx="330" cy="90" r="26" fill="#138808"/>''','#dfe8f5','#f7f2ea')
