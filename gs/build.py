@@ -27,7 +27,7 @@ def vis(k):
     if os.path.exists(p):
         op={"radio":"20% 50%","island":"50% 50%"}.get(k,"50% 50%")
         return f'<img class="ph" style="object-position:{op}" src="data:image/jpeg;base64,{base64.b64encode(open(p,"rb").read()).decode()}">'
-    if k[:3]=='cal' and k[3:].isdigit(): return ART['cal'].replace('>૨૮<','>'+k[3:]+'<')  # cal30 = કેલેન્ડરમાં 30 તારીખ
+    if k[:3]=='cal' and k[3:].isdigit(): return ART['cal'].replace('>૨૮<','>'+k[3:]+'<').replace('>ડિસેમ્બર<','>'+DATE.split()[1]+'<')  # cal30 = કેલેન્ડરમાં 30 તારીખ
     return ART.get(k) or ART["conf"]
 def b64(p): return 'data:image/png;base64,'+base64.b64encode(open(p,'rb').read()).decode()
 LOGO=b64(HERE+'/logo_gold.png')

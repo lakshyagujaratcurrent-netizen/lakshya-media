@@ -101,3 +101,11 @@ ART['vote']=S('''<rect x="95" y="190" width="210" height="150" rx="10" fill="#1f
 <path d="M170 120 h60 M170 145 h60 M170 170 h40" stroke="#9aa5b1" stroke-width="6" stroke-linecap="round"/><path d="M214 170 l8 10 18 -22" stroke="#138808" stroke-width="7" fill="none" stroke-linecap="round"/></g>
 <g fill="#fff" opacity=".9"><rect x="120" y="250" width="160" height="8" rx="4"/><rect x="120" y="272" width="120" height="8" rx="4"/></g>
 <circle cx="70" cy="90" r="26" fill="#ff9933"/><circle cx="330" cy="90" r="26" fill="#138808"/>''','#dfe8f5','#f7f2ea')
+ART['flower']=S('''<g transform="translate(200 190)">'''+''.join(f'<ellipse cx="0" cy="-62" rx="34" ry="62" fill="#e8457a" transform="rotate({a})"/>' for a in range(0,360,45))+'''<circle r="38" fill="#ffc53d"/></g>
+<path d="M200 250 Q190 320 200 380" stroke="#2f7d32" stroke-width="12" fill="none"/><ellipse cx="160" cy="320" rx="40" ry="16" fill="#3a9b3e" transform="rotate(-25 160 320)"/><ellipse cx="240" cy="340" rx="40" ry="16" fill="#3a9b3e" transform="rotate(25 240 340)"/>''','#d8f3dc','#fff0f5')
+ART['bus']=S('''<rect x="50" y="120" width="300" height="170" rx="26" fill="#c2410c"/><rect x="50" y="250" width="300" height="20" fill="#7c2d12"/>
+'''+''.join(f'<rect x="{x}" y="145" width="52" height="60" rx="8" fill="#e0f2fe"/>' for x in (72,136,200,264))+'''<rect x="50" y="215" width="300" height="12" fill="#fde68a"/>
+<circle cx="115" cy="295" r="30" fill="#1f2937"/><circle cx="115" cy="295" r="12" fill="#9ca3af"/><circle cx="290" cy="295" r="30" fill="#1f2937"/><circle cx="290" cy="295" r="12" fill="#9ca3af"/>
+<rect x="30" y="330" width="340" height="10" rx="5" fill="#6b7280"/>''','#dbeafe','#f8fafc')
+ART['archery']=S(''.join(f'<circle cx="200" cy="200" r="{r}" fill="{c}"/>' for r,c in ((150,'#fff'),(120,'#111827'),(90,'#2563eb'),(60,'#dc2626'),(30,'#facc15')))+'''
+<line x1="200" y1="200" x2="350" y2="60" stroke="#78350f" stroke-width="8"/><path d="M350 60 l-6 30 l-24 -24 z" fill="#78350f"/><path d="M200 200 l22 -8 l-8 22 z" fill="#374151"/>''','#dcfce7','#f0fdf4')
